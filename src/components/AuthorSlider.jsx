@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
+// Build clean image URLs without double slashes
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const authorPhotos = [
-  { src: `${import.meta.env.BASE_URL}author-1.jpg`, alt: 'Abdullah Elardasy - Foto 1', fallback: 'AE • Foto 1' },
-  { src: `${import.meta.env.BASE_URL}author-2.jpg`, alt: 'Abdullah Elardasy - Foto 2', fallback: 'AE • Foto 2' },
-  { src: `${import.meta.env.BASE_URL}author-3.jpg`, alt: 'Abdullah Elardasy - Foto 3', fallback: 'AE • Foto 3' }
+  { src: `${base}/author-1.jpg`, alt: 'Abdullah Elardasy - Foto 1', fallback: 'AE • Foto 1' },
+  { src: `${base}/author-2.jpg`, alt: 'Abdullah Elardasy - Foto 2', fallback: 'AE • Foto 2' },
+  { src: `${base}/author-3.jpg`, alt: 'Abdullah Elardasy - Foto 3', fallback: 'AE • Foto 3' }
 ]
 
 export default function AuthorSlider() {
