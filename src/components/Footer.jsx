@@ -1,53 +1,107 @@
-import { Instagram, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Instagram, MessageCircle, Heart } from 'lucide-react'
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear()
+
   return (
-    <footer className="bg-mist border-t border-sage/10 mt-20">
-      <div className="max-w-5xl mx-auto px-5 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-          {/* Literary Quote */}
-          <div className="text-center md:text-left">
-            <p className="font-serif italic text-slate text-lg">
-              "Kata adalah suara hati."
-            </p>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex justify-center space-x-6">
-            <a
-              href="https://instagram.com/abdullah_elardasy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-2 text-charcoal hover:text-sage transition-colors group"
-            >
-              <Instagram className="group-hover:scale-110 transition-transform" size={24} />
-              <span className="font-medium">@abdullah_elardasy</span>
-            </a>
-            <a
-              href="https://wa.me/6285704530262"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-2 text-charcoal hover:text-sage transition-colors group"
-            >
-              <MessageCircle className="group-hover:scale-110 transition-transform" size={24} />
-              <span className="font-medium">WhatsApp</span>
-            </a>
-          </div>
-
-          {/* Admin Link */}
-          <div className="text-center md:text-right">
-            <Link
-              to="/login"
-              className="text-sm text-slate hover:text-sage transition-colors"
-            >
-              Ruang Penulis
+    <footer className="bg-espresso text-cream">
+      <div className="max-w-6xl mx-auto px-5 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          {/* Brand */}
+          <div className="md:col-span-2">
+            <Link to="/" className="inline-block mb-4">
+              <span className="font-serif text-2xl font-semibold">Elardasy.</span>
             </Link>
+            <p className="text-cream/70 leading-relaxed mb-6">
+              Ruang berbagi cerita, esai reflektif, dan catatan perjalanan literasi yang menyentuh keindahan sunyi dalam keseharian.
+            </p>
+            <div className="flex items-center space-x-4">
+              <a
+                href="https://instagram.com/abdullah_elardasy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-cream/10 hover:bg-cream/20 flex items-center justify-center transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram size={18} />
+              </a>
+              <a
+                href="https://wa.me/6285704530262"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-cream/10 hover:bg-cream/20 flex items-center justify-center transition-colors"
+                aria-label="WhatsApp"
+              >
+                <MessageCircle size={18} />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="font-semibold mb-4">Navigasi</h3>
+            <ul className="space-y-3">
+              <li>
+                <Link to="/" className="text-cream/70 hover:text-cream transition-colors">
+                  Beranda
+                </Link>
+              </li>
+              <li>
+                <Link to="/writings" className="text-cream/70 hover:text-cream transition-colors">
+                  Ruang Tulisan
+                </Link>
+              </li>
+              <li>
+                <Link to="/works" className="text-cream/70 hover:text-cream transition-colors">
+                  Karya
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="text-cream/70 hover:text-cream transition-colors">
+                  Tentang
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="font-semibold mb-4">Terhubung</h3>
+            <ul className="space-y-3">
+              <li>
+                <a
+                  href="https://instagram.com/abdullah_elardasy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/70 hover:text-cream transition-colors"
+                >
+                  @abdullah_elardasy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/6285704530262"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/70 hover:text-cream transition-colors"
+                >
+                  WhatsApp
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-sage/10 text-center text-slate text-sm">
-          <p>© {new Date().getFullYear()} Abdullah Elardasy. Hak cipta dilindungi.</p>
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-cream/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cream/60">
+          <p className="flex items-center space-x-2">
+            <span>© {currentYear} Abdullah Elardasy. Dibuat dengan</span>
+            <Heart size={14} className="fill-current" />
+          </p>
+          <p>
+            @abdullah_elardasy
+          </p>
         </div>
       </div>
     </footer>

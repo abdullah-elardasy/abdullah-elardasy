@@ -7,7 +7,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#FAF8F5',
+        // Warm Editorial Palette
+        cream: '#F8F5F0',           // Canvas background
+        sand: '#F1ECE3',            // Card surface
+        olive: '#6E725A',           // Sage band/accent
+        espresso: '#1E1E1A',        // Deep primary
+        border: '#E3DDD3',          // Subtle borders
+        // Legacy colors (keep for compatibility)
         ivory: '#FFFFFF',
         mist: '#F2EFE9',
         sage: {
@@ -20,8 +26,9 @@ export default {
         slate: '#6C757D',
       },
       fontFamily: {
-        serif: ['Lora', 'serif'],
-        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        serif: ['Playfair Display', 'Lora', 'serif'],  // Editorial headings
+        sans: ['Plus Jakarta Sans', 'sans-serif'],      // Clean UI
+        reading: ['Lora', 'serif'],                     // Article content
       },
     },
   },

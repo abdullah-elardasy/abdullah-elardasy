@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
-import { Instagram, MessageCircle, BookOpen, PenTool } from 'lucide-react'
-import PostCard from '../components/PostCard'
-import WorkCard from '../components/WorkCard'
+import { Instagram, MessageCircle, BookOpen, PenTool, ArrowRight, Feather, FileText, Heart } from 'lucide-react'
 import AuthorSlider from '../components/AuthorSlider'
 
 export default function Home() {
   const [recentPosts, setRecentPosts] = useState([])
-  const [featuredWorks, setFeaturedWorks] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -17,23 +14,14 @@ export default function Home() {
 
   async function fetchContent() {
     try {
-      // Fetch recent published posts
       const { data: posts } = await supabase
         .from('posts')
         .select('*')
         .eq('status', 'published')
         .order('created_at', { ascending: false })
-        .limit(4)
-
-      // Fetch featured works
-      const { data: works } = await supabase
-        .from('works')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(2)
+        .limit(3)
 
       setRecentPosts(posts || [])
-      setFeaturedWorks(works || [])
     } catch (error) {
       console.error('Error fetching content:', error)
     } finally {
@@ -41,170 +29,354 @@ export default function Home() {
     }
   }
 
-  const scrollToWritings = (e) => {
-    e.preventDefault()
-    const writingsSection = document.getElementById('latest-writings')
-    if (writingsSection) {
-      writingsSection.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-mist to-cream py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-5">
+      <section className="bg-cream py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left Column */}
+            <div className="space-y-8">
+              {/* Eyebrow */}
+              <div className="inline-block">
+                <span className="text-xs font-medium tracking-[0.2em] uppercase text-olive">
+                  PENULIS • SASTRA & REFLEKSI
+                </span>
+              </div>
+
+              {/* Headline */}
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.1] tracking-tight">
+                Merangkai Kisah yang Menyelami Kedalaman Rasa.
+              </h1>
+
+              {/* Intro Text */}
+              <p className="text-lg text-espresso/70 leading-relaxed">
+                Ruang berbagi cerita, esai reflektif, dan catatan perjalanan literasi yang menyentuh keindahan sunyi dalam keseharian.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-wrap gap-4">
+                <Link
+                  to="/writings"
+                  className="inline-flex items-center space-x-2 bg-espresso text-cream rounded-full px-6 py-3 font-medium hover:bg-espresso/90 transition-all"
+                >
+                  <span>Mulai Membaca</span>
+                  <ArrowRight size={18} />
+                </Link>
+                <Link
+                  to="/works"
+                  className="inline-flex items-center space-x-2 border-2 border-espresso text-espresso rounded-full px-6 py-3 font-medium hover:bg-espresso hover:text-cream transition-all"
+                >
+                  <span>Lihat Karya</span>
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
+
+              {/* Social Links */}
+              <div className="flex items-center space-x-4 pt-4">
+                <a
+                  href="https://instagram.com/abdullah_elardasy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
+                >
+                  <Instagram size={20} />
+                  <span className="text-sm">@abdullah_elardasy</span>
+                </a>
+                <span className="text-espresso/30">•</span>
+                <a
+                  href="https://wa.me/6285704530262"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
+                >
+                  <MessageCircle size={20} />
+                  <span className="text-sm">WhatsApp</span>
+                </a>
+              </div>
+
+              {/* Mini Metrics */}
+              <div className="grid grid-cols-3 gap-4 pt-6">
+                <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
+                  <div className="font-serif text-2xl font-semibold text-espresso">12+</div>
+                  <div className="text-xs text-espresso/60 mt-1">Cerpen & Esai</div>
+                </div>
+                <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
+                  <div className="font-serif text-2xl font-semibold text-espresso">200+</div>
+                  <div className="text-xs text-espresso/60 mt-1">Proyek Kreatif</div>
+                </div>
+                <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
+                  <div className="font-serif text-2xl font-semibold text-espresso">2017</div>
+                  <div className="text-xs text-espresso/60 mt-1">Berkarya Sejak</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column - Author Slider */}
+            <div className="relative">
+              <div className="rounded-[28px] overflow-hidden shadow-lg">
+                <div className="w-full aspect-[3/4]">
+                  <AuthorSlider />
+                </div>
+              </div>
+              
+              {/* Floating Badge */}
+              <div className="absolute -bottom-6 -left-6 lg:-left-8 bg-espresso text-cream rounded-2xl p-5 shadow-xl max-w-xs">
+                <p className="text-sm italic leading-relaxed">
+                  "Menulis dengan Makna, Bercerita dengan Rasa."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Olive Sage Band - About Profile */}
+      <section className="bg-olive text-cream py-20 mt-16">
+        <div className="max-w-6xl mx-auto px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Author Portrait */}
-            <div className="flex justify-center lg:justify-start">
-              <div className="relative">
-                <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-2xl bg-sage/20 p-2">
+            {/* Left - Portrait */}
+            <div className="relative">
+              <div className="rounded-[28px] overflow-hidden shadow-lg border border-cream/20">
+                <div className="w-full aspect-square">
                   <AuthorSlider />
                 </div>
               </div>
             </div>
 
-            {/* Hero Content */}
-            <div className="text-center lg:text-left space-y-6">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-charcoal leading-tight">
-                Abdullah Elardasy
-              </h1>
-              <p className="text-lg sm:text-xl text-slate leading-relaxed max-w-2xl">
-                Merangkai kisah yang menyelami kedalaman rasa manusia dan keindahan sunyi dalam keseharian. Ruang berbagi cerita, esai reflektif, dan catatan perjalanan literasi.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <a
-                  href="#latest-writings"
-                  onClick={scrollToWritings}
-                  className="inline-flex items-center justify-center space-x-2 px-8 py-3 bg-sage hover:bg-sage-dark text-white rounded-full font-medium transition-colors shadow-sm"
-                >
-                  <PenTool size={20} />
-                  <span>Mulai Membaca</span>
-                </a>
-                <Link
-                  to="/works"
-                  className="inline-flex items-center justify-center space-x-2 px-8 py-3 border-2 border-sage text-sage hover:bg-sage hover:text-white rounded-full font-medium transition-colors"
-                >
-                  <BookOpen size={20} />
-                  <span>Lihat Karya</span>
-                </Link>
+            {/* Right - Profile Content */}
+            <div className="space-y-8">
+              <div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold mb-4">
+                  Tentang Elardasy
+                </h2>
+                <p className="text-cream/90 leading-relaxed">
+                  Ruang kata dan cerita yang mengeksplorasi kedalaman rasa manusia, identitas, dan keindahan sunyi.
+                </p>
               </div>
 
-              <div className="flex items-center space-x-6 justify-center lg:justify-start pt-4">
-                <a
-                  href="https://instagram.com/abdullah_elardasy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-slate hover:text-sage transition-colors group"
-                >
-                  <Instagram className="group-hover:scale-110 transition-transform" size={20} />
-                  <span>@abdullah_elardasy</span>
-                </a>
-                <a
-                  href="https://wa.me/6285704530262"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-slate hover:text-sage transition-colors group"
-                >
-                  <MessageCircle className="group-hover:scale-110 transition-transform" size={20} />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Latest Writings */}
-      <section id="latest-writings" className="py-16 sm:py-20">
-        <div className="max-w-5xl mx-auto px-5">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl sm:text-4xl font-serif font-normal text-charcoal">
-              Tulisan Terbaru
-            </h2>
-            <Link
-              to="/writings"
-              className="text-sage hover:text-sage-dark font-medium transition-colors"
-            >
-              Lihat Semua →
-            </Link>
-          </div>
-
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[1, 2, 3, 4].map(i => (
-                <div key={i} className="bg-ivory rounded-xl p-6 animate-pulse">
-                  <div className="h-4 bg-mist rounded mb-4"></div>
-                  <div className="h-6 bg-mist rounded mb-2"></div>
-                  <div className="h-4 bg-mist rounded"></div>
+              {/* Core Pillars */}
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <Feather className="mt-1 flex-shrink-0" size={20} />
+                  <div>
+                    <h3 className="font-medium mb-1">Cerpen & Fiksi Sejarah</h3>
+                    <p className="text-sm text-cream/80">Narasi yang menenun kisah kehidupan dan masa lalu</p>
+                  </div>
                 </div>
-              ))}
-            </div>
-          ) : recentPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {recentPosts.map(post => (
-                <PostCard key={post.id} post={post} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-12 text-slate">
-              <p>Belum ada tulisan dipublikasikan. Nantikan segera!</p>
-            </div>
-          )}
-        </div>
-      </section>
+                <div className="flex items-start space-x-3">
+                  <FileText className="mt-1 flex-shrink-0" size={20} />
+                  <div>
+                    <h3 className="font-medium mb-1">Esai Reflektif & Tasawwuf</h3>
+                    <p className="text-sm text-cream/80">Pemikiran mendalam tentang spiritualitas dan kehidupan</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <PenTool className="mt-1 flex-shrink-0" size={20} />
+                  <div>
+                    <h3 className="font-medium mb-1">Puisi & Catatan Sunyi</h3>
+                    <p className="text-sm text-cream/80">Ekspresi liris dari pengalaman dan perenungan</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <BookOpen className="mt-1 flex-shrink-0" size={20} />
+                  <div>
+                    <h3 className="font-medium mb-1">Naskah & Manuskrip</h3>
+                    <p className="text-sm text-cream/80">Karya panjang yang dikurasi dengan hati-hati</p>
+                  </div>
+                </div>
+              </div>
 
-      {/* Featured Works */}
-      {featuredWorks.length > 0 && (
-        <section className="py-16 sm:py-20 bg-mist">
-          <div className="max-w-5xl mx-auto px-5">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl sm:text-4xl font-serif font-normal text-charcoal">
-                Karya Pilihan
-              </h2>
-              <Link
-                to="/works"
-                className="text-sage hover:text-sage-dark font-medium transition-colors"
-              >
-                Lihat Semua →
-              </Link>
-            </div>
+              {/* Mission Card */}
+              <div className="bg-cream text-espresso rounded-2xl p-5 shadow-lg">
+                <p className="text-sm leading-relaxed">
+                  <span className="font-semibold">Misi:</span> Menjembatani momen kesendirian dengan pengalaman bersama melalui kekuatan cerita yang menerangi yang terabaikan dan memberi suara pada yang tak terucapkan.
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {featuredWorks.map(work => (
-                <WorkCard key={work.id} work={work} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Author Spotlight & CTA */}
-      <section className="py-16 sm:py-20">
-        <div className="max-w-4xl mx-auto px-5">
-          <div className="bg-gradient-to-br from-sage/10 to-peach/10 rounded-2xl p-8 sm:p-12 text-center">
-            <h2 className="text-3xl sm:text-4xl font-serif font-normal text-charcoal mb-6">
-              Tentang Penulis
-            </h2>
-            <p className="text-lg text-slate leading-relaxed mb-8 max-w-2xl mx-auto">
-              Abdullah Elardasy merangkai fiksi literasi dan esai yang menangkap kompleksitas halus dari ikatan manusia. Dengan fokus pada keaslian emosional dan prosa liris, setiap karya mengundang pembaca ke dalam dunia yang dihadirkan dengan penuh perhatian.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/about"
-                className="inline-flex items-center justify-center px-8 py-3 border-2 border-sage text-sage hover:bg-sage hover:text-white rounded-full font-medium transition-colors"
+                className="inline-flex items-center space-x-2 text-cream hover:text-cream/80 transition-colors"
               >
-                Baca Biografi Lengkap
+                <span className="font-medium">Selengkapnya Tentang Saya</span>
+                <ArrowRight size={18} />
               </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ruang & Fokus Karya Cards */}
+      <section className="bg-cream py-20">
+        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-4">
+              Ruang Kata & Karya
+            </h2>
+            <p className="text-espresso/70 max-w-2xl mx-auto">
+              Jelajahi berbagai bentuk ekspresi literasi dan kreativitas
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Card 1 - Writings */}
+            <div className="bg-sand border border-border rounded-3xl p-7 hover:shadow-lg transition-all group">
+              <div className="w-14 h-14 rounded-full bg-olive/10 flex items-center justify-center mb-5 group-hover:bg-olive/20 transition-colors">
+                <Feather className="text-olive" size={24} />
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-espresso mb-3">
+                Ruang Tulisan
+              </h3>
+              <p className="text-espresso/70 mb-6 leading-relaxed">
+                Cerpen, esai, puisi, dan catatan reflektif yang menyelami keindahan dan kedalaman rasa.
+              </p>
+              <Link
+                to="/writings"
+                className="inline-flex items-center space-x-2 text-olive hover:text-olive/80 font-medium transition-colors"
+              >
+                <span>Jelajahi Tulisan</span>
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+
+            {/* Card 2 - Works */}
+            <div className="bg-sand border border-border rounded-3xl p-7 hover:shadow-lg transition-all group">
+              <div className="w-14 h-14 rounded-full bg-olive/10 flex items-center justify-center mb-5 group-hover:bg-olive/20 transition-colors">
+                <BookOpen className="text-olive" size={24} />
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-espresso mb-3">
+                Karya Panjang
+              </h3>
+              <p className="text-espresso/70 mb-6 leading-relaxed">
+                Naskah, manuskrip, dan karya literasi panjang yang dikurasi dengan cermat dan penuh makna.
+              </p>
+              <Link
+                to="/works"
+                className="inline-flex items-center space-x-2 text-olive hover:text-olive/80 font-medium transition-colors"
+              >
+                <span>Lihat Karya</span>
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+
+            {/* Card 3 - About */}
+            <div className="bg-sand border border-border rounded-3xl p-7 hover:shadow-lg transition-all group">
+              <div className="w-14 h-14 rounded-full bg-olive/10 flex items-center justify-center mb-5 group-hover:bg-olive/20 transition-colors">
+                <Heart className="text-olive" size={24} />
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-espresso mb-3">
+                Filosofi & Visi
+              </h3>
+              <p className="text-espresso/70 mb-6 leading-relaxed">
+                Pelajari lebih dalam tentang perjalanan, filosofi menulis, dan visi di balik setiap karya.
+              </p>
+              <Link
+                to="/about"
+                className="inline-flex items-center space-x-2 text-olive hover:text-olive/80 font-medium transition-colors"
+              >
+                <span>Kenali Lebih Jauh</span>
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Deep Espresso Featured Writings Band */}
+      <section className="bg-espresso text-cream py-20">
+        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Left Intro */}
+            <div className="lg:col-span-4 space-y-6">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold">
+                Tulisan Pilihan.
+              </h2>
+              <p className="text-cream/80 leading-relaxed">
+                Eksplorasi mendalam tentang kehidupan, spiritualitas, dan keindahan dalam kesederhanaan.
+              </p>
+              <Link
+                to="/writings"
+                className="inline-flex items-center space-x-2 text-cream hover:text-cream/80 transition-colors font-medium"
+              >
+                <span>Lihat Semua Tulisan</span>
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+
+            {/* Right Cards */}
+            <div className="lg:col-span-8 space-y-6">
+              {loading ? (
+                <div className="text-cream/60">Memuat tulisan...</div>
+              ) : recentPosts.length > 0 ? (
+                recentPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    to={`/writings/${post.slug}`}
+                    className="block bg-cream/10 border border-cream/20 rounded-2xl p-6 hover:bg-cream/15 transition-all group"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <span className="text-xs font-medium tracking-wider uppercase text-cream/60">
+                        {post.category}
+                      </span>
+                      <span className="text-xs text-cream/60">{post.reading_time} menit</span>
+                    </div>
+                    <h3 className="font-serif text-xl font-semibold text-cream mb-2 group-hover:text-cream/90 transition-colors">
+                      {post.title}
+                    </h3>
+                    {post.excerpt && (
+                      <p className="text-cream/70 text-sm leading-relaxed line-clamp-2">
+                        {post.excerpt}
+                      </p>
+                    )}
+                  </Link>
+                ))
+              ) : (
+                <p className="text-cream/60">Belum ada tulisan tersedia.</p>
+              )}
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="text-center mt-12">
+            <Link
+              to="/writings"
+              className="inline-flex items-center space-x-2 bg-cream text-espresso rounded-full px-8 py-3 font-medium hover:bg-cream/90 transition-all"
+            >
+              <span>Lihat Semua Tulisan</span>
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Olive Closing Banner */}
+      <section className="bg-cream py-20">
+        <div className="max-w-4xl mx-auto px-5 lg:px-8">
+          <div className="bg-olive text-cream rounded-3xl p-10 sm:p-16 text-center shadow-xl">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold mb-6">
+              Mari Terhubung & Berbagi Cerita
+            </h2>
+            <p className="text-cream/90 mb-8 leading-relaxed max-w-2xl mx-auto">
+              Bagikan kesan Anda, diskusikan karya, atau ajukan kolaborasi literasi. Setiap percakapan bermakna dimulai dari satu langkah sederhana.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="https://wa.me/6285704530262?text=Halo%20Abdullah%2C%20saya%20baru%20saja%20mengunjungi%20website%20penulis%20Anda..."
+                href="https://instagram.com/abdullah_elardasy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center space-x-2 px-8 py-3 bg-sage hover:bg-sage-dark text-white rounded-full font-medium transition-colors"
+                className="inline-flex items-center space-x-2 bg-cream text-olive rounded-full px-6 py-3 font-medium hover:bg-cream/90 transition-all"
+              >
+                <Instagram size={20} />
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://wa.me/6285704530262?text=Halo,%20saya%20ingin%20terhubung..."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-2 border-2 border-cream text-cream rounded-full px-6 py-3 font-medium hover:bg-cream/10 transition-all"
               >
                 <MessageCircle size={20} />
-                <span>Mari Berdiskusi & Berkolaborasi</span>
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
