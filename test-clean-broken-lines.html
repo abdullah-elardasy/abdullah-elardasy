@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test cleanBrokenLines Function</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    .test-section {
+      margin-bottom: 2rem;
+      padding: 1rem;
+      border: 2px solid #e5e0d8;
+      border-radius: 8px;
+      background: #fdfcf9;
+    }
+    h2 {
+      color: #2b2d2f;
+      border-bottom: 2px solid #84a59d;
+      padding-bottom: 0.5rem;
+    }
+    pre {
+      background: #2b2d2f;
+      color: #fdfcf9;
+      padding: 1rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.9em;
+    }
+    .output {
+      background: white;
+      padding: 1rem;
+      border-radius: 4px;
+      border: 1px solid #e5e0d8;
+      margin-top: 1rem;
+    }
+    .output p {
+      margin-bottom: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Test cleanBrokenLines Function</h1>
+  
+  <div class="test-section">
+    <h2>Test 1: Plain Text with Broken Words</h2>
+    <pre id="input1"></pre>
+    <div class="output" id="output1"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 2: HTML with &lt;p&gt; Tags (Broken Lines)</h2>
+    <pre id="input2"></pre>
+    <div class="output" id="output2"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 3: HTML with &lt;br&gt; Tags</h2>
+    <pre id="input3"></pre>
+    <div class="output" id="output3"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 4: Hyphenated Words</h2>
+    <pre id="input4"></pre>
+    <div class="output" id="output4"></div>
+  </div>
+
+  <script>
+    // cleanBrokenLines function
+    function cleanBrokenLines(text) {
+      if (!text) return ''
+
+      let formatted = text
+
+      // Step 1: Convert HTML tags back to newlines to unify processing
+      formatted = formatted.replace(/<\/p>\s*<p[^>]*>/gi, '\n')
+      formatted = formatted.replace(/<br\s*\/?>/gi, '\n')
+      
+      // Strip remaining outer <p>, <pre>, <code> tags
+      formatted = formatted.replace(/<\/?p[^>]*>/gi, '')
+      formatted = formatted.replace(/<\/?pre[^>]*>/gi, '')
+      formatted = formatted.replace(/<\/?code[^>]*>/gi, '')
+
+      // Normalize line endings
+      formatted = formatted.replace(/\r\n/g, '\n')
+      formatted = formatted.replace(/\r/g, '\n')
+
+      // Step 2: Rejoin hyphenated words split across lines
+      formatted = formatted.replace(/([a-zA-Z])-\s*\n\s*([a-zA-Z]+)/g, '$1-$2')
+
+      // Step 3: Rejoin words split mid-word across lines
+      formatted = formatted.replace(/([a-zA-Z])\n([a-z]+)/g, '$1$2')
+
+      // Step 4: Join lines that are part of the same paragraph
+      const lines = formatted.split('\n')
+      const reconstructedLines = []
+      let currentLine = ''
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim()
+        
+        if (!line) {
+          if (currentLine) {
+            reconstructedLines.push(currentLine.trim())
+            currentLine = ''
+          }
+          reconstructedLines.push('')
+          continue
+        }
+
+        if (currentLine) {
+          currentLine += ' ' + line
+        } else {
+          currentLine = line
+        }
+
+        if (/[.!?…""']$/.test(line)) {
+          const nextLine = lines[i + 1]?.trim()
+          if (nextLine && /^[A-Z""]/.test(nextLine)) {
+            reconstructedLines.push(currentLine.trim())
+            currentLine = ''
+          }
+        }
+      }
+
+      if (currentLine.trim()) {
+        reconstructedLines.push(currentLine.trim())
+      }
+
+      // Step 5: Split into paragraphs and wrap in <p> tags
+      const paragraphs = []
+      let currentPara = ''
+
+      for (const line of reconstructedLines) {
+        if (!line) {
+          if (currentPara.trim()) {
+            paragraphs.push(currentPara.trim())
+            currentPara = ''
+          }
+        } else {
+          currentPara += (currentPara ? ' ' : '') + line
+        }
+      }
+
+      if (currentPara.trim()) {
+        paragraphs.push(currentPara.trim())
+      }
+
+      const html = paragraphs
+        .filter(p => p.length > 0)
+        .map(p => `<p>${p}</p>`)
+        .join('\n')
+
+      return html
+    }
+
+    // Test cases
+    const test1Input = `Ini adalah sebuah Kat
+a yang terputus. Kemudian ada sembil
+an orang yang b
+angun di pagi hari.
+
+Paragraf kedua dimulai di sini. Ini adalah kalimat lengkap.`
+
+    const test2Input = `<p>Ini adalah sebuah Kat</p><p>a yang terputus dengan tag p. Kemudian ada sembil</p><p>an orang yang b</p><p>angun di pagi hari.</p>
+
+<p>Paragraf kedua dimulai di sini. Ini adalah kalimat lengkap.</p>`
+
+    const test3Input = `Ini adalah sebuah Kat<br>a yang terputus dengan br tag. Kemudian ada sembil<br>an orang yang b<br>angun di pagi hari.<br><br>Paragraf kedua dimulai di sini. Ini adalah kalimat lengkap.`
+
+    const test4Input = `Mereka berjalan mengendap-
+endap di malam hari. Ada yang berbicara gitu-
+gituan setiap hari.
+
+Paragraf baru di sini dengan kata sambung.`
+
+    // Run tests
+    function runTest(inputId, outputId, input) {
+      document.getElementById(inputId).textContent = input
+      const output = cleanBrokenLines(input)
+      document.getElementById(outputId).innerHTML = output
+    }
+
+    runTest('input1', 'output1', test1Input)
+    runTest('input2', 'output2', test2Input)
+    runTest('input3', 'output3', test3Input)
+    runTest('input4', 'output4', test4Input)
+  </script>
+</body>
+</html>

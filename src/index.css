@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply overflow-x-hidden;
+    overflow-x: hidden;
+  }
+  
+  body {
+    @apply bg-cream text-charcoal font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Reading content styles */
+.prose-reading {
+  @apply text-charcoal;
+  font-family: 'Lora', serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.prose-reading h1,
+.prose-reading h2,
+.prose-reading h3 {
+  @apply font-serif font-semibold text-charcoal mt-8 mb-4;
+}
+
+.prose-reading h1 {
+  @apply text-3xl;
+}
+
+.prose-reading h2 {
+  @apply text-2xl;
+}
+
+.prose-reading h3 {
+  @apply text-xl;
+}
+
+.prose-reading p {
+  @apply mb-4;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.prose-reading strong {
+  @apply font-semibold;
+}
+
+.prose-reading em {
+  @apply italic;
+}
+
+.prose-reading ul,
+.prose-reading ol {
+  @apply ml-6 mb-4;
+}
+
+.prose-reading ul {
+  @apply list-disc;
+}
+
+.prose-reading ol {
+  @apply list-decimal;
+}
+
+.prose-reading li {
+  @apply mb-2;
+}
+
+.prose-reading blockquote {
+  @apply border-l-4 border-sage pl-4 italic my-6 text-slate;
+}
+
+.prose-reading a {
+  @apply text-sage hover:text-sage-dark underline transition-colors;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.prose-reading code {
+  @apply bg-mist px-2 py-1 rounded text-sm font-mono;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.prose-reading pre {
+  @apply bg-mist p-4 rounded my-4 overflow-x-auto;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* React Quill Editor Customization */
+.ql-container {
+  @apply font-serif text-lg;
+  min-height: 400px;
+}
+
+.ql-editor {
+  @apply p-4;
+  min-height: 400px;
+}
+
+.ql-toolbar {
+  @apply bg-mist border-sage/20 rounded-t-lg;
+}
+
+.ql-container {
+  @apply border-sage/20 rounded-b-lg;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Article content - enforce clean word wrapping */
+.article-content,
+.article-content * {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+.article-content p {
+  margin-bottom: 1.35rem;
+  line-height: 1.85;
+}
