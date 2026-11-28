@@ -92,12 +92,12 @@ export default function Article() {
 
   if (loading) {
     return (
-      <div className="min-h-screen py-12">
+      <div className="min-h-screen bg-cream py-12">
         <div className="max-w-[680px] mx-auto px-5">
           <div className="animate-pulse space-y-4">
-            <div className="h-8 bg-mist rounded w-3/4"></div>
-            <div className="h-4 bg-mist rounded w-1/2"></div>
-            <div className="h-64 bg-mist rounded"></div>
+            <div className="h-8 bg-sand rounded w-3/4"></div>
+            <div className="h-4 bg-sand rounded w-1/2"></div>
+            <div className="h-64 bg-sand rounded"></div>
           </div>
         </div>
       </div>
@@ -106,23 +106,16 @@ export default function Article() {
 
   if (!post) {
     return (
-      <div className="min-h-screen py-12 flex items-center justify-center">
+      <div className="min-h-screen bg-cream py-12 flex items-center justify-center">
         <div className="text-center px-5">
-          <h1 className="text-3xl font-serif font-normal text-[#2B2D2F] mb-4">Tulisan Tidak Ditemukan</h1>
-          <Link to="/writings" className="text-sage hover:text-sage-dark">
-            ← Kembali ke Ruang Tulisan
+          <h1 className="font-serif text-3xl font-semibold text-espresso mb-4">Tulisan Tidak Ditemukan</h1>
+          <Link to="/writings" className="text-olive hover:text-olive/80 inline-flex items-center space-x-2">
+            <ArrowLeft size={18} />
+            <span>Kembali ke Ruang Tulisan</span>
           </Link>
         </div>
       </div>
     )
-  }
-
-  const categoryColors = {
-    'Cerpen': 'bg-sage text-white',
-    'Esai': 'bg-rose text-white',
-    'Puisi': 'bg-peach text-charcoal',
-    'Catatan': 'bg-sage-dark text-white',
-    'Ulasan Buku': 'bg-mist text-charcoal border border-sage',
   }
 
   return (
@@ -131,7 +124,7 @@ export default function Article() {
         {/* Back Link */}
         <Link
           to="/writings"
-          className="inline-flex items-center space-x-2 text-[#6C757D] hover:text-sage transition-colors mb-8"
+          className="inline-flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors mb-8"
         >
           <ArrowLeft size={20} />
           <span>Kembali ke Ruang Tulisan</span>
@@ -139,7 +132,7 @@ export default function Article() {
 
         {/* Cover Image */}
         {post.cover_url && (
-          <div className="mb-8 rounded-xl overflow-hidden">
+          <div className="mb-8 rounded-3xl overflow-hidden shadow-md">
             <img
               src={post.cover_url}
               alt={post.title}
@@ -148,60 +141,67 @@ export default function Article() {
           </div>
         )}
 
+        {/* Category Badge */}
+        <div className="mb-4">
+          <span className="inline-block px-4 py-1.5 bg-olive/10 text-olive text-xs font-medium rounded-full">
+            {post.category}
+          </span>
+        </div>
+
         {/* Article Title */}
-        <h1 className="font-serif font-normal text-3xl md:text-4xl leading-snug text-[#2B2D2F] mb-4">
+        <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-espresso mb-6">
           {post.title}
         </h1>
 
         {/* Metadata Row */}
-        <div className="flex flex-wrap items-center gap-3 text-sm text-[#6C757D] mb-8 pb-6 border-b border-[#E5E0D8]">
-          <span className={`px-3 py-1 rounded-full text-xs font-medium ${categoryColors[post.category]}`}>
-            {post.category}
-          </span>
-          <span className="flex items-center space-x-1">
-            <Calendar size={14} />
+        <div className="flex flex-wrap items-center gap-4 text-sm text-espresso/60 mb-8 pb-6 border-b border-border">
+          <span className="flex items-center space-x-1.5">
+            <Calendar size={16} />
             <span>{formatDate(post.created_at)}</span>
           </span>
-          <span className="flex items-center space-x-1">
-            <Clock size={14} />
-            <span>{post.reading_time} menit</span>
+          <span className="text-espresso/30">•</span>
+          <span className="flex items-center space-x-1.5">
+            <Clock size={16} />
+            <span>{post.reading_time} menit membaca</span>
           </span>
         </div>
 
         {/* Excerpt - Only show if meaningfully different from content start */}
         {shouldDisplayExcerpt(post.excerpt, post.content) && (
-          <p className="text-lg md:text-xl text-[#6C757D] leading-relaxed italic border-l-2 border-sage pl-4 mb-10">
-            {post.excerpt}
-          </p>
+          <div className="bg-sand/50 border-l-4 border-olive rounded-r-2xl p-6 mb-10">
+            <p className="font-reading text-lg text-espresso/80 leading-relaxed italic">
+              {post.excerpt}
+            </p>
+          </div>
         )}
 
-        {/* Article Content */}
+        {/* Article Content - CRITICAL: DO NOT MODIFY formatArticleContent or .article-content CSS */}
         <div
-          className="article-content max-w-[680px] mx-auto px-5 font-serif text-[17px] md:text-[18px] leading-[1.85] text-[#2B2D2F] text-left"
+          className="article-content font-reading text-[17px] md:text-[18px] leading-[1.85] text-espresso"
           dangerouslySetInnerHTML={{ __html: formatArticleContent(post.content, post.title) }}
         />
 
         {/* Share Bar */}
-        <div className="border-t border-[#E5E0D8] mt-12 pt-8 mb-12">
-          <p className="text-sm text-[#6C757D] mb-4">Bagikan tulisan ini:</p>
+        <div className="border-t border-border mt-12 pt-8 mb-12">
+          <p className="text-sm text-espresso/60 mb-4">Bagikan tulisan ini:</p>
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => shareToWhatsApp(post.title, window.location.href)}
-              className="flex items-center space-x-2 px-4 py-2 bg-sage hover:bg-sage-dark text-white rounded-lg transition-colors"
+              className="flex items-center space-x-2 px-4 py-2 bg-olive hover:bg-olive/90 text-cream rounded-full transition-colors text-sm font-medium"
             >
               <MessageCircle size={18} />
               <span>WhatsApp</span>
             </button>
             <button
               onClick={() => shareToTwitter(post.title, window.location.href)}
-              className="flex items-center space-x-2 px-4 py-2 bg-charcoal hover:bg-charcoal/80 text-white rounded-lg transition-colors"
+              className="flex items-center space-x-2 px-4 py-2 bg-espresso hover:bg-espresso/90 text-cream rounded-full transition-colors text-sm font-medium"
             >
               <Share2 size={18} />
               <span>Twitter</span>
             </button>
             <button
               onClick={handleCopyLink}
-              className="flex items-center space-x-2 px-4 py-2 border-2 border-sage text-sage hover:bg-sage hover:text-white rounded-lg transition-colors"
+              className="flex items-center space-x-2 px-4 py-2 border-2 border-espresso text-espresso hover:bg-espresso hover:text-cream rounded-full transition-colors text-sm font-medium"
             >
               {copied ? <Check size={18} /> : <Copy size={18} />}
               <span>{copied ? 'Tersalin!' : 'Salin Tautan'}</span>
@@ -210,11 +210,11 @@ export default function Article() {
         </div>
 
         {/* Author CTA Card */}
-        <div className="bg-gradient-to-br from-sage/10 to-peach/10 rounded-xl p-8 mb-12">
-          <h3 className="text-2xl font-serif font-normal text-[#2B2D2F] mb-3">
+        <div className="bg-sand border border-border rounded-3xl p-8 mb-12">
+          <h3 className="font-serif text-2xl font-semibold text-espresso mb-3">
             Terhubung dengan Penulis
           </h3>
-          <p className="text-[#6C757D] mb-6">
+          <p className="text-espresso/70 mb-6 leading-relaxed">
             Menikmati bacaan ini? Bagikan kesan Anda atau ikuti untuk konten literasi lainnya.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -222,7 +222,7 @@ export default function Article() {
               href="https://instagram.com/abdullah_elardasy"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center space-x-2 px-5 py-2 bg-ivory hover:bg-mist text-charcoal rounded-lg transition-colors"
+              className="flex items-center space-x-2 px-5 py-2.5 bg-cream hover:bg-espresso/5 text-espresso rounded-full transition-colors border border-border font-medium text-sm"
             >
               <Instagram size={18} />
               <span>@abdullah_elardasy</span>
@@ -231,7 +231,7 @@ export default function Article() {
               href={`https://wa.me/6285704530262?text=Saya%20baru%20saja%20membaca%20"${encodeURIComponent(post.title)}"%20di%20website%20Anda...`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center space-x-2 px-5 py-2 bg-sage hover:bg-sage-dark text-white rounded-lg transition-colors"
+              className="flex items-center space-x-2 px-5 py-2.5 bg-olive hover:bg-olive/90 text-cream rounded-full transition-colors font-medium text-sm"
             >
               <MessageCircle size={18} />
               <span>Kirim Pesan</span>
@@ -240,15 +240,15 @@ export default function Article() {
         </div>
 
         {/* Comments Section */}
-        <div className="border-t border-[#E5E0D8] pt-12">
-          <h3 className="text-2xl font-serif font-normal text-[#2B2D2F] mb-6">
+        <div className="border-t border-border pt-12">
+          <h3 className="font-serif text-2xl font-semibold text-espresso mb-6">
             Komentar Pembaca ({comments.length})
           </h3>
 
           {/* Comment Form */}
-          <form onSubmit={handleSubmitComment} className="bg-ivory rounded-xl p-6 mb-8">
+          <form onSubmit={handleSubmitComment} className="bg-sand border border-border rounded-3xl p-6 mb-8">
             <div className="mb-4">
-              <label htmlFor="name" className="block text-sm font-medium text-[#2B2D2F] mb-2">
+              <label htmlFor="name" className="block text-sm font-medium text-espresso mb-2">
                 Nama Anda
               </label>
               <input
@@ -256,13 +256,13 @@ export default function Article() {
                 id="name"
                 value={readerName}
                 onChange={(e) => setReaderName(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg border-2 border-mist focus:border-sage focus:outline-none transition-colors"
+                className="w-full px-4 py-3 rounded-2xl border border-border bg-cream focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 transition-all"
                 placeholder="Tulis nama Anda"
                 required
               />
             </div>
             <div className="mb-4">
-              <label htmlFor="comment" className="block text-sm font-medium text-[#2B2D2F] mb-2">
+              <label htmlFor="comment" className="block text-sm font-medium text-espresso mb-2">
                 Komentar / Kesan
               </label>
               <textarea
@@ -270,7 +270,7 @@ export default function Article() {
                 value={commentContent}
                 onChange={(e) => setCommentContent(e.target.value)}
                 rows={4}
-                className="w-full px-4 py-2 rounded-lg border-2 border-mist focus:border-sage focus:outline-none transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-2xl border border-border bg-cream focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20 transition-all resize-none"
                 placeholder="Tulis komentar atau kesan Anda..."
                 required
               />
@@ -278,7 +278,7 @@ export default function Article() {
             <button
               type="submit"
               disabled={submitting}
-              className="px-6 py-2 bg-sage hover:bg-sage-dark disabled:bg-slate text-white rounded-lg font-medium transition-colors"
+              className="px-6 py-3 bg-espresso hover:bg-espresso/90 disabled:bg-espresso/50 text-cream rounded-full font-medium transition-colors"
             >
               {submitting ? 'Mengirim...' : 'Kirim Komentar'}
             </button>
@@ -287,26 +287,28 @@ export default function Article() {
           {/* Comments List */}
           <div className="space-y-6">
             {comments.map(comment => (
-              <div key={comment.id} className="bg-ivory rounded-xl p-6">
+              <div key={comment.id} className="bg-sand border border-border rounded-3xl p-6">
                 <div className="flex items-start space-x-4">
-                  <div className={`w-12 h-12 rounded-full ${getAvatarColor(comment.reader_name)} flex items-center justify-center text-white font-semibold flex-shrink-0`}>
+                  <div className={`w-12 h-12 rounded-full ${getAvatarColor(comment.reader_name)} flex items-center justify-center text-cream font-semibold flex-shrink-0`}>
                     {getInitials(comment.reader_name)}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-semibold text-[#2B2D2F]">{comment.reader_name}</h4>
-                      <span className="text-sm text-[#6C757D]">{formatDate(comment.created_at)}</span>
+                      <h4 className="font-semibold text-espresso">{comment.reader_name}</h4>
+                      <span className="text-sm text-espresso/60">{formatDate(comment.created_at)}</span>
                     </div>
-                    <p className="text-[#6C757D] leading-relaxed whitespace-pre-wrap">{comment.content}</p>
+                    <p className="text-espresso/70 leading-relaxed whitespace-pre-wrap">{comment.content}</p>
                   </div>
                 </div>
               </div>
             ))}
 
             {comments.length === 0 && (
-              <p className="text-center text-[#6C757D] py-8">
-                Belum ada komentar. Jadilah yang pertama berbagi kesan!
-              </p>
+              <div className="text-center py-12 bg-sand/50 border border-border rounded-3xl">
+                <p className="text-espresso/60">
+                  Belum ada komentar. Jadilah yang pertama berbagi kesan!
+                </p>
+              </div>
             )}
           </div>
         </div>
