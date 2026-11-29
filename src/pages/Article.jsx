@@ -147,9 +147,9 @@ export default function Article() {
         />
       </div>
 
-      <div className="min-h-screen bg-cream relative">
-        <BotanicalLineart variant="branch" position="top-right" background="cream" className="w-32 h-32 opacity-20" />
-        <BotanicalLineart variant="leaves" position="bottom-left" background="cream" className="w-28 h-28 opacity-15" />
+      <div className="min-h-screen bg-cream relative overflow-hidden">
+        <BotanicalLineart variant="corner" position="top-right" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
+        <BotanicalLineart variant="stem" position="bottom-left" background="cream" className="w-20 h-20 sm:w-28 sm:h-28" />
       <article className="max-w-[680px] mx-auto px-5 py-12 md:py-16">
         {/* Back Link */}
         <Link
@@ -184,7 +184,7 @@ export default function Article() {
         </h1>
 
         {/* Metadata Row */}
-        <div className="flex flex-wrap items-center gap-4 text-sm text-espresso/60 mb-8 pb-6 border-b border-border">
+        <div className="flex flex-wrap items-center gap-4 text-sm text-espresso/60 mb-8">
           <span className="flex items-center space-x-1.5">
             <Calendar size={16} />
             <span>{formatDate(post.written_date || post.created_at)}</span>
@@ -194,6 +194,11 @@ export default function Article() {
             <Clock size={16} />
             <span>{post.reading_time} menit membaca</span>
           </span>
+        </div>
+
+        {/* Botanical Divider Below Metadata */}
+        <div className="mb-10">
+          <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-sm h-3 mx-auto" />
         </div>
 
         {/* Excerpt - Only show if exists and meaningfully different from content start */}
@@ -211,8 +216,13 @@ export default function Article() {
           dangerouslySetInnerHTML={{ __html: formatArticleContent(post.content, post.title) }}
         />
 
+        {/* Botanical Divider After Content */}
+        <div className="mt-12 mb-8">
+          <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-sm h-3 mx-auto" />
+        </div>
+
         {/* Share Bar */}
-        <div className="border-t border-border mt-12 pt-8 mb-12">
+        <div className="border-t border-border pt-8 mb-12">
           <p className="text-sm text-espresso/60 mb-4">Bagikan tulisan ini:</p>
           <div className="flex flex-wrap gap-3">
             <button

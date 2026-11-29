@@ -78,7 +78,7 @@ export default function AuthorSlider() {
 
   return (
     <div 
-      className="relative w-full h-full rounded-2xl overflow-hidden shadow-sm border border-[#E5E0D8] bg-[#E8ECE9]"
+      className="relative w-full h-full bg-transparent overflow-hidden rounded-3xl"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -98,12 +98,12 @@ export default function AuthorSlider() {
           >
             {imageErrors[index] ? (
               // Fallback placeholder
-              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-sage/10 to-peach/10">
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-olive/10 to-sand/20">
                 <div className="text-center">
-                  <div className="text-6xl font-serif font-normal text-sage mb-2">
+                  <div className="text-6xl font-serif font-normal text-olive mb-2">
                     {photo.fallback.split('•')[0].trim()}
                   </div>
-                  <div className="text-sm text-slate">
+                  <div className="text-sm text-espresso/60">
                     {photo.fallback.split('•')[1]?.trim()}
                   </div>
                 </div>
@@ -112,7 +112,7 @@ export default function AuthorSlider() {
               <img
                 src={photo.src}
                 alt={photo.alt}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover block scale-[1.01]"
                 onError={() => handleImageError(index)}
                 loading="lazy"
               />
@@ -125,7 +125,7 @@ export default function AuthorSlider() {
       <button
         onClick={goToPrevious}
         aria-label="Foto sebelumnya"
-        className={`absolute left-3 top-1/2 -translate-y-1/2 bg-cream/80 hover:bg-sage/90 text-charcoal hover:text-white backdrop-blur-sm rounded-full p-2 transition-all duration-300 ${
+        className={`absolute left-3 top-1/2 -translate-y-1/2 bg-cream/80 hover:bg-olive/90 text-espresso hover:text-cream backdrop-blur-sm rounded-full p-2 transition-all duration-300 ${
           isHovered ? 'opacity-100' : 'opacity-0 md:opacity-0'
         } hover:opacity-100 focus:opacity-100`}
       >
@@ -136,7 +136,7 @@ export default function AuthorSlider() {
       <button
         onClick={goToNext}
         aria-label="Foto berikutnya"
-        className={`absolute right-3 top-1/2 -translate-y-1/2 bg-cream/80 hover:bg-sage/90 text-charcoal hover:text-white backdrop-blur-sm rounded-full p-2 transition-all duration-300 ${
+        className={`absolute right-3 top-1/2 -translate-y-1/2 bg-cream/80 hover:bg-olive/90 text-espresso hover:text-cream backdrop-blur-sm rounded-full p-2 transition-all duration-300 ${
           isHovered ? 'opacity-100' : 'opacity-0 md:opacity-0'
         } hover:opacity-100 focus:opacity-100`}
       >
@@ -152,7 +152,7 @@ export default function AuthorSlider() {
             aria-label={`Ke foto ${index + 1}`}
             className={`transition-all duration-300 rounded-full ${
               index === currentIndex
-                ? 'w-8 h-2 bg-sage'
+                ? 'w-8 h-2 bg-olive'
                 : 'w-2 h-2 bg-cream/60 hover:bg-cream/80'
             }`}
           />

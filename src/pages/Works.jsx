@@ -29,10 +29,10 @@ export default function Works() {
   }
 
   return (
-    <div className="min-h-screen bg-cream py-16 relative">
-      <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-56 h-16 opacity-30" />
-      <BotanicalLineart variant="leaves" position="bottom-right" background="cream" className="w-28 h-28 opacity-20" />
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
+    <div className="min-h-screen bg-cream py-16 relative overflow-hidden">
+      <BotanicalLineart variant="leaves" position="top-right" background="cream" className="w-28 h-28 sm:w-36 sm:h-36" />
+      <BotanicalLineart variant="stem" position="bottom-left" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
+      <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
@@ -43,6 +43,7 @@ export default function Works() {
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-espresso mb-6">
             Karya Panjang
           </h1>
+          <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-xs h-4 mx-auto mb-6" />
           <p className="text-lg text-espresso/70 max-w-2xl mx-auto leading-relaxed">
             Naskah, manuskrip, dan karya literasi panjang yang dikurasi dengan cermat dan penuh makna.
           </p>

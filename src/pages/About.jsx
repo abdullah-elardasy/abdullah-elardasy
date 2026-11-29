@@ -4,10 +4,10 @@ import BotanicalLineart from '../components/BotanicalLineart'
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-cream py-16 relative">
-      <BotanicalLineart variant="corner" position="top-left" background="cream" className="w-40 h-40 opacity-25" />
-      <BotanicalLineart variant="stem" position="bottom-right" background="cream" className="w-32 h-32 opacity-20" />
-      <div className="max-w-4xl mx-auto px-5">
+    <div className="min-h-screen bg-cream py-16 relative overflow-hidden">
+      <BotanicalLineart variant="corner" position="top-right" background="cream" className="w-28 h-28 sm:w-36 sm:h-36" />
+      <BotanicalLineart variant="branch" position="bottom-left" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
+      <div className="max-w-4xl mx-auto px-5 relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-block mb-4">
@@ -18,6 +18,7 @@ export default function About() {
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-espresso mb-4">
             Tentang Penulis
           </h1>
+          <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-xs h-4 mx-auto my-4" />
           <p className="text-lg text-espresso/70">
             Penulis, pencerita, dan penjelajah kondisi kemanusiaan
           </p>

@@ -50,11 +50,14 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="max-w-6xl mx-auto px-5 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <section className="bg-cream py-12 sm:py-16 lg:py-24 relative overflow-hidden">
+        <BotanicalLineart variant="corner" position="top-right" background="cream" className="w-28 h-28 sm:w-40 sm:h-40" />
+        <BotanicalLineart variant="leaves" position="bottom-left" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
+        
+        <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start lg:items-center">
             {/* Left Column */}
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8 order-1">
               {/* Eyebrow */}
               <div className="inline-block">
                 <span className="text-xs font-medium tracking-[0.2em] uppercase text-olive">
@@ -63,75 +66,51 @@ export default function Home() {
               </div>
 
               {/* Headline */}
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.1] tracking-tight">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-semibold text-espresso leading-[1.1] tracking-tight">
                 {profile.hero?.headlinePrefix || "Merangkai Kisah yang Menyelami Kedalaman"}{' '}
-                <span className="text-olive italic inline-block min-w-[160px] transition-all duration-300">
+                <span className="text-olive italic inline-block min-w-[120px] sm:min-w-[160px] transition-all duration-300">
                   {rotatingWord}
                 </span>
               </h1>
 
               {/* Intro Text */}
-              <p className="text-lg text-espresso/70 leading-relaxed">
+              <p className="text-base sm:text-lg text-espresso/70 leading-relaxed">
                 {profile.hero?.subheadline || "Ruang berbagi cerita, esai reflektif, dan catatan perjalanan literasi."}
               </p>
 
-              {/* CTA Buttons - Olive Sage Primary */}
-              <div className="flex flex-wrap gap-4">
+              {/* CTA Buttons - Single Row Compact */}
+              <div className="flex flex-row items-center gap-2.5">
                 <Link
                   to="/writings"
-                  className="inline-flex items-center space-x-2 bg-olive text-cream rounded-full px-6 py-3 font-medium hover:bg-[#585C47] transition-all"
+                  className="inline-flex items-center space-x-1.5 sm:space-x-2 bg-olive text-cream rounded-full px-4 py-2 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium hover:bg-[#585C47] transition-all whitespace-nowrap"
                 >
                   <span>Mulai Membaca</span>
-                  <ArrowRight size={18} />
+                  <ArrowRight size={16} className="sm:w-[18px] sm:h-[18px]" />
                 </Link>
                 <Link
                   to="/works"
-                  className="inline-flex items-center space-x-2 border-2 border-espresso text-espresso rounded-full px-6 py-3 font-medium hover:bg-espresso hover:text-cream transition-all"
+                  className="inline-flex items-center space-x-1.5 sm:space-x-2 border-2 border-espresso text-espresso rounded-full px-4 py-2 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium hover:bg-espresso hover:text-cream transition-all whitespace-nowrap"
                 >
                   <span>Lihat Karya</span>
-                  <ArrowRight size={18} />
+                  <ArrowRight size={16} className="sm:w-[18px] sm:h-[18px]" />
                 </Link>
-              </div>
-
-              {/* Social Links */}
-              <div className="flex items-center space-x-4 pt-4">
-                <a
-                  href={profile.author?.instagramUrl || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
-                >
-                  <Instagram size={20} />
-                  <span className="text-sm">{profile.author?.instagram || "@abdullah_elardasy"}</span>
-                </a>
-                <span className="text-espresso/30">•</span>
-                <a
-                  href={profile.author?.whatsappUrl || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
-                >
-                  <MessageCircle size={20} />
-                  <span className="text-sm">WhatsApp</span>
-                </a>
-              </div>
-
-              {/* Mini Metrics - Using profile stats */}
-              <div className="grid grid-cols-3 gap-4 pt-6">
-                {(profile.hero?.stats || []).map((stat, index) => (
-                  <div key={index} className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
-                    <div className="font-serif text-2xl font-semibold text-espresso">{stat.value}</div>
-                    <div className="text-xs text-espresso/60 mt-1">{stat.label}</div>
-                  </div>
-                ))}
               </div>
             </div>
 
-            {/* Right Column - Works Cover Deck */}
-            <div className="relative flex justify-center lg:justify-end">
-              <BotanicalLineart variant="leaves" position="top-left" background="cream" className="w-24 h-24 opacity-30" />
-              <div className="w-full max-w-sm">
-                <WorksCoverDeck />
+            {/* Right Column / Mobile Middle - Compact Book Stack */}
+            <div className="relative flex justify-center lg:justify-end order-2 lg:order-2">
+              <WorksCoverDeck />
+            </div>
+
+            {/* Mobile Stats Below Cover - Desktop Stats Stay Left */}
+            <div className="order-3 lg:order-1 lg:col-span-1">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                {(profile.hero?.stats || []).map((stat, index) => (
+                  <div key={index} className="text-center p-3 sm:p-4 bg-sand/50 rounded-2xl border border-border">
+                    <div className="font-serif text-xl sm:text-2xl font-semibold text-espresso">{stat.value}</div>
+                    <div className="text-[10px] sm:text-xs text-espresso/60 mt-1">{stat.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -140,9 +119,9 @@ export default function Home() {
 
       {/* Olive Sage Band - About Profile */}
       <section className="bg-olive text-cream py-20 mt-16 relative overflow-hidden">
-        <BotanicalLineart variant="corner" position="top-left" background="olive" className="w-40 h-40 opacity-30" />
-        <BotanicalLineart variant="stem" position="bottom-right" background="olive" className="w-32 h-32 opacity-20" />
-        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+        <BotanicalLineart variant="branch" position="top-right" background="olive" className="w-28 h-28 sm:w-40 sm:h-40" />
+        <BotanicalLineart variant="corner" position="bottom-left" background="olive" className="w-24 h-24 sm:w-32 sm:h-32" />
+        <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left - Portrait */}
             <div className="relative">
@@ -216,13 +195,15 @@ export default function Home() {
       </section>
 
       {/* Ruang & Fokus Karya Cards */}
-      <section className="bg-cream py-20 relative">
-        <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-64 h-16 opacity-40" />
-        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+      <section className="bg-cream py-20 relative overflow-hidden">
+        <BotanicalLineart variant="stem" position="top-left" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
+        <BotanicalLineart variant="leaves" position="bottom-right" background="cream" className="w-28 h-28 sm:w-36 sm:h-36" />
+        <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-4">
               Ruang Kata & Karya
             </h2>
+            <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-xs h-4 mx-auto my-4" />
             <p className="text-espresso/70 max-w-2xl mx-auto">
               Jelajahi berbagai bentuk ekspresi literasi dan kreativitas
             </p>
@@ -294,9 +275,9 @@ export default function Home() {
 
       {/* Olive Sage Featured Writings Band */}
       <section className="bg-olive text-cream py-20 relative overflow-hidden">
-        <BotanicalLineart variant="branch" position="top-right" background="olive" className="w-32 h-32 opacity-30" />
-        <BotanicalLineart variant="leaves" position="bottom-left" background="olive" className="w-28 h-28 opacity-20" />
-        <div className="max-w-6xl mx-auto px-5 lg:px-8">
+        <BotanicalLineart variant="leaves" position="top-right" background="olive" className="w-28 h-28 sm:w-36 sm:h-36" />
+        <BotanicalLineart variant="stem" position="bottom-left" background="olive" className="w-24 h-24 sm:w-32 sm:h-32" />
+        <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Intro */}
             <div className="lg:col-span-4 space-y-6">

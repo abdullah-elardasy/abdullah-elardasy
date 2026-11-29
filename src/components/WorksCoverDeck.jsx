@@ -69,7 +69,7 @@ export default function WorksCoverDeck() {
 
   return (
     <div 
-      className="relative w-full aspect-[3/4] cursor-pointer"
+      className="relative w-[175px] sm:w-[210px] lg:w-[270px] aspect-[3/4] cursor-pointer -ml-8 sm:-ml-10 lg:ml-0"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -85,8 +85,8 @@ export default function WorksCoverDeck() {
           
           const styles = {
             0: 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100', // Front
-            1: 'z-20 translate-x-5 sm:translate-x-7 translate-y-2 rotate-[3.5deg] scale-[0.96] opacity-90', // Second
-            2: 'z-10 translate-x-10 sm:translate-x-14 translate-y-4 rotate-[7deg] scale-[0.92] opacity-75' // Third
+            1: 'z-20 translate-x-4 sm:translate-x-6 lg:translate-x-7 translate-y-1.5 sm:translate-y-2 rotate-[3.5deg] scale-[0.96] opacity-90', // Second
+            2: 'z-10 translate-x-8 sm:translate-x-12 lg:translate-x-14 translate-y-3 sm:translate-y-4 rotate-[7deg] scale-[0.92] opacity-75' // Third
           }
 
           return (
@@ -96,7 +96,7 @@ export default function WorksCoverDeck() {
             >
               {imageErrors[index] ? (
                 // Fallback typographic cover
-                <div className="w-full h-full bg-gradient-to-br from-espresso via-olive to-espresso rounded-2xl shadow-xl p-8 flex flex-col justify-between border border-cream/20">
+                <div className="w-full h-full bg-gradient-to-br from-espresso via-olive to-espresso rounded-2xl shadow-xl p-6 sm:p-8 flex flex-col justify-between border border-cream/20">
                   <div>
                     <div className="text-cream/90 text-xs tracking-[0.2em] uppercase mb-2">
                       {book.type}
@@ -106,15 +106,15 @@ export default function WorksCoverDeck() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-serif text-2xl font-semibold text-cream mb-3 leading-tight">
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-cream mb-2 sm:mb-3 leading-tight">
                       {book.title}
                     </h3>
-                    <p className="text-cream/70 text-sm line-clamp-3">
+                    <p className="text-cream/70 text-xs sm:text-sm line-clamp-3">
                       {book.synopsis}
                     </p>
                   </div>
-                  <div className="font-serif text-lg text-cream/90">
-                    {profile.author.brand}
+                  <div className="font-serif text-base sm:text-lg text-cream/90">
+                    {profile.author?.brand || "Elardasy."}
                   </div>
                 </div>
               ) : (
