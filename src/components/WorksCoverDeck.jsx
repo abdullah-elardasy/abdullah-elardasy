@@ -1,25 +1,23 @@
 import { useState, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import profile from '../data/profile'
 
-export default function WorksCoverDeck({ works = [], posts = [] }) {
+export default function WorksCoverDeck() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
+  const [imageErrors, setImageErrors] = useState({})
   const [touchStart, setTouchStart] = useState(0)
   const [touchEnd, setTouchEnd] = useState(0)
   const autoSlideRef = useRef(null)
 
-  // Combine works and posts for the deck, prefer works first
-  const deckItems = [
-    ...works.slice(0, 3),
-    ...posts.slice(0, 4 - works.length)
-  ].slice(0, 4)
+  const books = profile.featuredBooks
 
-  // Auto-cycle every 1.2 seconds (pauses on hover)
+  // Auto-cycle every 1.5 seconds (pauses on hover)
   useEffect(() => {
-    if (!isHovered && deckItems.length > 1) {
+    if (!isHovered && books.length > 1) {
       autoSlideRef.current = setInterval(() => {
-        setCurrentIndex(prev => (prev + 1) % deckItems.length)
-      }, 1200)
+        setCurrentIndex(prev => (prev + 1) % books.length)
+      }, 1500)
     }
 
     return () => {
@@ -27,16 +25,20 @@ export default function WorksCoverDeck({ works = [], posts = [] }) {
         clearInterval(autoSlideRef.current)
       }
     }
-  }, [isHovered, deckItems.length])
+  }, [isHovered, books.length])
 
   const goToNext = () => {
-    setCurrentIndex(prev => (prev + 1) % deckItems.length)
+    setCurrentIndex(prev => (prev + 1) % books.length)
   }
 
   const goToPrevious = () => {
     setCurrentIndex(prev => 
-      prev === 0 ? deckItems.length - 1 : prev - 1
+      prev === 0 ? books.length - 1 : prev - 1
     )
+  }
+
+  const handleImageError = (index) => {
+    setImageErrors(prev => ({ ...prev, [index]: true }))
   }
 
   // Touch swipe handlers
@@ -65,30 +67,6 @@ export default function WorksCoverDeck({ works = [], posts = [] }) {
     setTouchEnd(0)
   }
 
-  if (deckItems.length === 0) {
-    // Fallback: show generic literary cover
-    return (
-      <div className="relative w-full aspect-[3/4]">
-        <div className="absolute inset-0 bg-gradient-to-br from-espresso to-olive rounded-2xl shadow-xl p-8 flex flex-col justify-between">
-          <div className="text-cream/90 text-xs tracking-[0.2em] uppercase">
-            Karya Literasi
-          </div>
-          <div>
-            <h3 className="font-serif text-2xl font-semibold text-cream mb-2">
-              Koleksi Tulisan
-            </h3>
-            <p className="text-cream/70 text-sm">
-              Eksplorasi mendalam tentang kehidupan dan kemanusiaan
-            </p>
-          </div>
-          <div className="font-serif text-lg text-cream/90">
-            Elardasy.
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div 
       className="relative w-full aspect-[3/4] cursor-pointer"
@@ -99,55 +77,55 @@ export default function WorksCoverDeck({ works = [], posts = [] }) {
       onTouchEnd={handleTouchEnd}
       onClick={goToNext}
     >
-      {/* Stacked Deck */}
+      {/* Fanned Book Stack */}
       <div className="relative w-full h-full">
-        {deckItems.map((item, index) => {
-          const offset = index - currentIndex
-          const isActive = index === currentIndex
-          const isPrev = offset === -1 || (currentIndex === 0 && index === deckItems.length - 1)
-          const isNext = offset === 1 || (currentIndex === deckItems.length - 1 && index === 0)
+        {books.map((book, index) => {
+          // Calculate position in fan: 0 = front, 1 = second, 2 = third
+          const position = (index - currentIndex + books.length) % books.length
+          
+          const styles = {
+            0: 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100', // Front
+            1: 'z-20 translate-x-5 sm:translate-x-7 translate-y-2 rotate-[3.5deg] scale-[0.96] opacity-90', // Second
+            2: 'z-10 translate-x-10 sm:translate-x-14 translate-y-4 rotate-[7deg] scale-[0.92] opacity-75' // Third
+          }
 
           return (
             <div
-              key={item.id}
-              className={`absolute inset-0 transition-all duration-500 ease-out ${
-                isActive
-                  ? 'z-30 opacity-100 scale-100 rotate-0'
-                  : isPrev
-                  ? 'z-20 opacity-40 scale-95 -rotate-3'
-                  : isNext
-                  ? 'z-10 opacity-30 scale-90 rotate-3'
-                  : 'z-0 opacity-0 scale-85'
-              }`}
+              key={book.id}
+              className={`absolute inset-0 transition-all duration-700 ease-out ${styles[position] || 'opacity-0 scale-85'}`}
             >
-              {item.cover_url || item.cover_image ? (
-                // Real cover image
-                <div className="w-full h-full rounded-2xl overflow-hidden shadow-xl border border-border">
-                  <img
-                    src={item.cover_url || item.cover_image}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ) : (
-                // Literary typographic cover
+              {imageErrors[index] ? (
+                // Fallback typographic cover
                 <div className="w-full h-full bg-gradient-to-br from-espresso via-olive to-espresso rounded-2xl shadow-xl p-8 flex flex-col justify-between border border-cream/20">
-                  <div className="text-cream/90 text-xs tracking-[0.2em] uppercase">
-                    {item.category || 'Karya Literasi'}
+                  <div>
+                    <div className="text-cream/90 text-xs tracking-[0.2em] uppercase mb-2">
+                      {book.type}
+                    </div>
+                    <div className="text-cream/60 text-xs">
+                      {book.year} • {book.publisher}
+                    </div>
                   </div>
                   <div>
-                    <h3 className="font-serif text-2xl font-semibold text-cream mb-2 leading-tight">
-                      {item.title}
+                    <h3 className="font-serif text-2xl font-semibold text-cream mb-3 leading-tight">
+                      {book.title}
                     </h3>
-                    {item.description && (
-                      <p className="text-cream/70 text-sm line-clamp-3">
-                        {item.description}
-                      </p>
-                    )}
+                    <p className="text-cream/70 text-sm line-clamp-3">
+                      {book.synopsis}
+                    </p>
                   </div>
                   <div className="font-serif text-lg text-cream/90">
-                    Elardasy.
+                    {profile.author.brand}
                   </div>
+                </div>
+              ) : (
+                <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-border">
+                  <img
+                    src={`${import.meta.env.BASE_URL}${book.coverFile}`}
+                    alt={book.title}
+                    className="w-full h-full object-cover"
+                    onError={() => handleImageError(index)}
+                    loading="lazy"
+                  />
                 </div>
               )}
             </div>
@@ -156,7 +134,7 @@ export default function WorksCoverDeck({ works = [], posts = [] }) {
       </div>
 
       {/* Navigation Controls (hover only) */}
-      {deckItems.length > 1 && (
+      {books.length > 1 && (
         <>
           <button
             onClick={(e) => {
@@ -186,9 +164,9 @@ export default function WorksCoverDeck({ works = [], posts = [] }) {
       )}
 
       {/* Dot Indicators */}
-      {deckItems.length > 1 && (
+      {books.length > 1 && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center space-x-2">
-          {deckItems.map((_, index) => (
+          {books.map((_, index) => (
             <button
               key={index}
               onClick={(e) => {
@@ -200,7 +178,7 @@ export default function WorksCoverDeck({ works = [], posts = [] }) {
                   ? 'w-6 h-1.5 bg-cream'
                   : 'w-1.5 h-1.5 bg-cream/40 hover:bg-cream/60'
               }`}
-              aria-label={`Ke cover ${index + 1}`}
+              aria-label={`Ke buku ${index + 1}`}
             />
           ))}
         </div>

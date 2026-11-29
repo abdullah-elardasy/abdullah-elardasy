@@ -5,6 +5,7 @@ import { formatDate, getInitials, getAvatarColor, copyToClipboard, shareToWhatsA
 import { formatArticleContent } from '../utils/formatContent'
 import { Clock, Calendar, ArrowLeft, Share2, MessageCircle, Instagram, Copy, Check } from 'lucide-react'
 import Toast from '../components/Toast'
+import BotanicalLineart from '../components/BotanicalLineart'
 
 export default function Article() {
   const { slug } = useParams()
@@ -16,10 +17,28 @@ export default function Article() {
   const [submitting, setSubmitting] = useState(false)
   const [toast, setToast] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [readingProgress, setReadingProgress] = useState(0)
 
   useEffect(() => {
     fetchPost()
   }, [slug])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const windowHeight = window.innerHeight
+      const documentHeight = document.documentElement.scrollHeight
+      const scrollTop = window.scrollY
+      
+      // Calculate reading progress percentage
+      const scrollableHeight = documentHeight - windowHeight
+      const progress = scrollableHeight > 0 ? (scrollTop / scrollableHeight) * 100 : 0
+      
+      setReadingProgress(Math.min(progress, 100))
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   async function fetchPost() {
     try {
@@ -119,7 +138,18 @@ export default function Article() {
   }
 
   return (
-    <div className="min-h-screen bg-cream">
+    <>
+      {/* Reading Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 h-0.5 bg-sand/50 z-50">
+        <div
+          className="h-full bg-olive transition-all duration-150 ease-out"
+          style={{ width: `${readingProgress}%` }}
+        />
+      </div>
+
+      <div className="min-h-screen bg-cream relative">
+        <BotanicalLineart variant="branch" position="top-right" background="cream" className="w-32 h-32 opacity-20" />
+        <BotanicalLineart variant="leaves" position="bottom-left" background="cream" className="w-28 h-28 opacity-15" />
       <article className="max-w-[680px] mx-auto px-5 py-12 md:py-16">
         {/* Back Link */}
         <Link
@@ -321,6 +351,7 @@ export default function Article() {
           onClose={() => setToast(null)}
         />
       )}
-    </div>
+      </div>
+    </>
   )
 }

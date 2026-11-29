@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
-import { Clock, Calendar, ArrowRight } from 'lucide-react'
+import { Clock, Calendar, ArrowRight, Search } from 'lucide-react'
 import { formatDate } from '../lib/utils'
+import BotanicalLineart from '../components/BotanicalLineart'
 
 const categories = ['Semua', 'Cerpen', 'Esai', 'Puisi', 'Catatan', 'Ulasan Buku']
 
@@ -10,6 +11,7 @@ export default function Writings() {
   const [posts, setPosts] = useState([])
   const [filteredPosts, setFilteredPosts] = useState([])
   const [selectedCategory, setSelectedCategory] = useState('Semua')
+  const [searchQuery, setSearchQuery] = useState('')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -17,12 +19,25 @@ export default function Writings() {
   }, [])
 
   useEffect(() => {
-    if (selectedCategory === 'Semua') {
-      setFilteredPosts(posts)
-    } else {
-      setFilteredPosts(posts.filter(post => post.category === selectedCategory))
+    let filtered = posts
+    
+    // Filter by category
+    if (selectedCategory !== 'Semua') {
+      filtered = filtered.filter(post => post.category === selectedCategory)
     }
-  }, [selectedCategory, posts])
+    
+    // Filter by search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase()
+      filtered = filtered.filter(post =>
+        post.title.toLowerCase().includes(query) ||
+        (post.excerpt && post.excerpt.toLowerCase().includes(query)) ||
+        (post.content && post.content.toLowerCase().includes(query))
+      )
+    }
+    
+    setFilteredPosts(filtered)
+  }, [selectedCategory, searchQuery, posts])
 
   async function fetchPosts() {
     try {
@@ -43,7 +58,9 @@ export default function Writings() {
   }
 
   return (
-    <div className="min-h-screen bg-cream py-16">
+    <div className="min-h-screen bg-cream py-16 relative">
+      <BotanicalLineart variant="corner" position="top-right" background="cream" className="w-32 h-32 opacity-30" />
+      <BotanicalLineart variant="stem" position="bottom-left" background="cream" className="w-28 h-28 opacity-20" />
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -61,20 +78,34 @@ export default function Writings() {
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="flex flex-wrap justify-center gap-3 mb-8">
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}
               className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
                 selectedCategory === category
-                  ? 'bg-espresso text-cream shadow-md'
+                  ? 'bg-olive text-cream shadow-md'
                   : 'bg-sand text-espresso hover:bg-sand/80 border border-border'
               }`}
             >
               {category}
             </button>
           ))}
+        </div>
+
+        {/* Instant Search */}
+        <div className="max-w-xl mx-auto mb-12">
+          <div className="relative">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-espresso/40" size={20} />
+            <input
+              type="text"
+              placeholder="Cari tulisan berdasarkan judul, konten, atau kata kunci..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-12 pr-4 py-3.5 bg-sand border border-border rounded-2xl text-espresso placeholder:text-espresso/40 focus:outline-none focus:ring-2 focus:ring-olive/30 focus:border-olive transition-all"
+            />
+          </div>
         </div>
 
         {/* Posts Grid */}

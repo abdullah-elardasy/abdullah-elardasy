@@ -4,28 +4,27 @@ import { supabase } from '../lib/supabaseClient'
 import { Instagram, MessageCircle, BookOpen, PenTool, ArrowRight, Feather, FileText, Heart } from 'lucide-react'
 import AuthorSlider from '../components/AuthorSlider'
 import WorksCoverDeck from '../components/WorksCoverDeck'
+import BotanicalLineart from '../components/BotanicalLineart'
+import profile from '../data/profile'
 
 export default function Home() {
   const [recentPosts, setRecentPosts] = useState([])
-  const [works, setWorks] = useState([])
   const [loading, setLoading] = useState(true)
-  const [rotatingWord, setRotatingWord] = useState('Rasa.')
-
-  const rotatingWords = ['Rasa.', 'Makna.', 'Sunyi.']
+  const [rotatingWord, setRotatingWord] = useState(profile.hero.rotatingWords[0])
 
   useEffect(() => {
     fetchContent()
   }, [])
 
-  // Rotate hero word every 1.2 seconds
+  // Rotate hero word every 1.5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setRotatingWord(prev => {
-        const currentIndex = rotatingWords.indexOf(prev)
-        const nextIndex = (currentIndex + 1) % rotatingWords.length
-        return rotatingWords[nextIndex]
+        const currentIndex = profile.hero.rotatingWords.indexOf(prev)
+        const nextIndex = (currentIndex + 1) % profile.hero.rotatingWords.length
+        return profile.hero.rotatingWords[nextIndex]
       })
-    }, 1200)
+    }, 1500)
 
     return () => clearInterval(interval)
   }, [])
@@ -39,14 +38,7 @@ export default function Home() {
         .order('created_at', { ascending: false })
         .limit(3)
 
-      const { data: worksData } = await supabase
-        .from('works')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(4)
-
       setRecentPosts(posts || [])
-      setWorks(worksData || [])
     } catch (error) {
       console.error('Error fetching content:', error)
     } finally {
@@ -65,13 +57,13 @@ export default function Home() {
               {/* Eyebrow */}
               <div className="inline-block">
                 <span className="text-xs font-medium tracking-[0.2em] uppercase text-olive">
-                  PENULIS • SASTRA & REFLEKSI
+                  {profile.author.roleEyebrow}
                 </span>
               </div>
 
               {/* Headline */}
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.1] tracking-tight">
-                Merangkai Kisah yang Menyelami Kedalaman{' '}
+                {profile.hero.headlinePrefix}{' '}
                 <span className="text-olive italic inline-block min-w-[160px] transition-all duration-300">
                   {rotatingWord}
                 </span>
@@ -79,14 +71,14 @@ export default function Home() {
 
               {/* Intro Text */}
               <p className="text-lg text-espresso/70 leading-relaxed">
-                Ruang berbagi cerita, esai reflektif, dan catatan perjalanan literasi yang menyentuh keindahan sunyi dalam keseharian.
+                {profile.hero.subheadline}
               </p>
 
-              {/* CTA Buttons */}
+              {/* CTA Buttons - Olive Sage Primary */}
               <div className="flex flex-wrap gap-4">
                 <Link
                   to="/writings"
-                  className="inline-flex items-center space-x-2 bg-espresso text-cream rounded-full px-6 py-3 font-medium hover:bg-espresso/90 transition-all"
+                  className="inline-flex items-center space-x-2 bg-olive text-cream rounded-full px-6 py-3 font-medium hover:bg-[#585C47] transition-all"
                 >
                   <span>Mulai Membaca</span>
                   <ArrowRight size={18} />
@@ -103,17 +95,17 @@ export default function Home() {
               {/* Social Links */}
               <div className="flex items-center space-x-4 pt-4">
                 <a
-                  href="https://instagram.com/abdullah_elardasy"
+                  href={profile.author.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
                 >
                   <Instagram size={20} />
-                  <span className="text-sm">@abdullah_elardasy</span>
+                  <span className="text-sm">{profile.author.instagram}</span>
                 </a>
                 <span className="text-espresso/30">•</span>
                 <a
-                  href="https://wa.me/6285704530262"
+                  href={profile.author.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
@@ -123,27 +115,22 @@ export default function Home() {
                 </a>
               </div>
 
-              {/* Mini Metrics */}
+              {/* Mini Metrics - Using profile stats */}
               <div className="grid grid-cols-3 gap-4 pt-6">
-                <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
-                  <div className="font-serif text-2xl font-semibold text-espresso">30+</div>
-                  <div className="text-xs text-espresso/60 mt-1">Cerpen & Esai</div>
-                </div>
-                <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
-                  <div className="font-serif text-2xl font-semibold text-espresso">200+</div>
-                  <div className="text-xs text-espresso/60 mt-1">Proyek Kreatif</div>
-                </div>
-                <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
-                  <div className="font-serif text-2xl font-semibold text-espresso">2017</div>
-                  <div className="text-xs text-espresso/60 mt-1">Berkarya Sejak</div>
-                </div>
+                {profile.hero.stats.map((stat, index) => (
+                  <div key={index} className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
+                    <div className="font-serif text-2xl font-semibold text-espresso">{stat.value}</div>
+                    <div className="text-xs text-espresso/60 mt-1">{stat.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Right Column - Works Cover Deck */}
             <div className="relative flex justify-center lg:justify-end">
+              <BotanicalLineart variant="leaves" position="top-left" background="cream" className="w-24 h-24 opacity-30" />
               <div className="w-full max-w-sm">
-                <WorksCoverDeck works={works} posts={recentPosts} />
+                <WorksCoverDeck />
               </div>
             </div>
           </div>
@@ -151,7 +138,9 @@ export default function Home() {
       </section>
 
       {/* Olive Sage Band - About Profile */}
-      <section className="bg-olive text-cream py-20 mt-16">
+      <section className="bg-olive text-cream py-20 mt-16 relative overflow-hidden">
+        <BotanicalLineart variant="corner" position="top-left" background="olive" className="w-40 h-40 opacity-30" />
+        <BotanicalLineart variant="stem" position="bottom-right" background="olive" className="w-32 h-32 opacity-20" />
         <div className="max-w-6xl mx-auto px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left - Portrait */}
@@ -226,7 +215,8 @@ export default function Home() {
       </section>
 
       {/* Ruang & Fokus Karya Cards */}
-      <section className="bg-cream py-20">
+      <section className="bg-cream py-20 relative">
+        <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-64 h-16 opacity-40" />
         <div className="max-w-6xl mx-auto px-5 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-4">
@@ -301,8 +291,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Deep Espresso Featured Writings Band */}
-      <section className="bg-espresso text-cream py-20">
+      {/* Olive Sage Featured Writings Band */}
+      <section className="bg-olive text-cream py-20 relative overflow-hidden">
+        <BotanicalLineart variant="branch" position="top-right" background="olive" className="w-32 h-32 opacity-30" />
+        <BotanicalLineart variant="leaves" position="bottom-left" background="olive" className="w-28 h-28 opacity-20" />
         <div className="max-w-6xl mx-auto px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Intro */}
@@ -322,7 +314,7 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Right Cards */}
+            {/* Right Cards - Deeper Sage Surface */}
             <div className="lg:col-span-8 space-y-6">
               {loading ? (
                 <div className="text-cream/60">Memuat tulisan...</div>
@@ -331,7 +323,7 @@ export default function Home() {
                   <Link
                     key={post.id}
                     to={`/writings/${post.slug}`}
-                    className="block bg-cream/10 border border-cream/20 rounded-2xl p-6 hover:bg-cream/15 transition-all group"
+                    className="block bg-[#5C604A]/90 border border-cream/20 rounded-2xl p-6 hover:bg-[#525642] transition-all group"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <span className="text-xs font-medium tracking-wider uppercase text-cream/60">
@@ -355,11 +347,11 @@ export default function Home() {
             </div>
           </div>
 
-          {/* CTA */}
+          {/* CTA - Olive Button */}
           <div className="text-center mt-12">
             <Link
               to="/writings"
-              className="inline-flex items-center space-x-2 bg-cream text-espresso rounded-full px-8 py-3 font-medium hover:bg-cream/90 transition-all"
+              className="inline-flex items-center space-x-2 bg-cream text-olive rounded-full px-8 py-3 font-medium hover:bg-cream/90 transition-all"
             >
               <span>Lihat Semua Tulisan</span>
               <ArrowRight size={18} />

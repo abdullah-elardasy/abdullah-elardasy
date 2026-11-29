@@ -1,9 +1,12 @@
 import { Instagram, MessageCircle, Mail, BookOpen, Feather, Heart, PenTool } from 'lucide-react'
 import AuthorSlider from '../components/AuthorSlider'
+import BotanicalLineart from '../components/BotanicalLineart'
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-cream py-16">
+    <div className="min-h-screen bg-cream py-16 relative">
+      <BotanicalLineart variant="corner" position="top-left" background="cream" className="w-40 h-40 opacity-25" />
+      <BotanicalLineart variant="stem" position="bottom-right" background="cream" className="w-32 h-32 opacity-20" />
       <div className="max-w-4xl mx-auto px-5">
         {/* Header */}
         <div className="text-center mb-16">

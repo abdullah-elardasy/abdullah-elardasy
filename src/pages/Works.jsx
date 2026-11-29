@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { BookOpen, FileText, Calendar, ArrowRight } from 'lucide-react'
 import { formatDate } from '../lib/utils'
+import BotanicalLineart from '../components/BotanicalLineart'
 
 export default function Works() {
   const [works, setWorks] = useState([])
@@ -28,7 +29,9 @@ export default function Works() {
   }
 
   return (
-    <div className="min-h-screen bg-cream py-16">
+    <div className="min-h-screen bg-cream py-16 relative">
+      <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-56 h-16 opacity-30" />
+      <BotanicalLineart variant="leaves" position="bottom-right" background="cream" className="w-28 h-28 opacity-20" />
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
