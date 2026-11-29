@@ -174,7 +174,7 @@ export default function ManagePosts() {
                     </span>
                   </td>
                   <td className="px-6 py-4 text-sm text-slate">
-                    {formatDate(post.created_at)}
+                    {formatDate(post.written_date || post.created_at)}
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center justify-end space-x-2">

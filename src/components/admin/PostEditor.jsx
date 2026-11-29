@@ -16,7 +16,7 @@ export default function PostEditor({ post, onClose }) {
   const [content, setContent] = useState(post?.content || '')
   const [coverUrl, setCoverUrl] = useState(post?.cover_url || '')
   const [status, setStatus] = useState(post?.status || 'draft')
-  const [writtenDate, setWrittenDate] = useState(post?.written_date || '')
+  const [writtenDate, setWrittenDate] = useState(post?.written_date ? post.written_date.slice(0, 10) : '')
   const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
   const fileInputRef = useRef(null)
@@ -109,7 +109,7 @@ export default function PostEditor({ post, onClose }) {
         cover_url: coverUrl || null,
         reading_time: readingTime,
         status,
-        written_date: writtenDate || null,
+        written_date: writtenDate ? writtenDate : null,
         updated_at: new Date().toISOString()
       }
 
@@ -250,7 +250,7 @@ export default function PostEditor({ post, onClose }) {
             {/* Written Date */}
             <div>
               <label className="block text-sm font-medium text-charcoal mb-2">
-                Tanggal Selesai Karya
+                Tanggal Naskah Selesai
               </label>
               <input
                 type="date"
