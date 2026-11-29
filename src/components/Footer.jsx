@@ -12,14 +12,16 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <Link to="/" className="inline-block mb-4">
-              <span className="font-serif text-2xl font-semibold">{profile.author.nameBrand}</span>
+              <span className="font-serif text-2xl font-semibold">
+                {profile.author?.nameBrand || "Elardasy."}
+              </span>
             </Link>
             <p className="text-cream/70 leading-relaxed mb-6">
-              {profile.bio.tagline}
+              {profile.bio?.tagline || "Ruang berbagi cerita dan refleksi literasi"}
             </p>
             <div className="flex items-center space-x-4">
               <a
-                href={profile.author.instagramUrl}
+                href={profile.author?.instagramUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-cream/10 hover:bg-cream/20 flex items-center justify-center transition-colors"
@@ -28,7 +30,7 @@ export default function Footer() {
                 <Instagram size={18} />
               </a>
               <a
-                href={profile.author.whatsappUrl}
+                href={profile.author?.whatsappUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-cream/10 hover:bg-cream/20 flex items-center justify-center transition-colors"
@@ -72,17 +74,17 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href={profile.author.instagramUrl}
+                  href={profile.author?.instagramUrl || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-cream/70 hover:text-cream transition-colors"
                 >
-                  {profile.author.instagram}
+                  {profile.author?.instagram || "@abdullah_elardasy"}
                 </a>
               </li>
               <li>
                 <a
-                  href={profile.author.whatsappUrl}
+                  href={profile.author?.whatsappUrl || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-cream/70 hover:text-cream transition-colors"
@@ -97,11 +99,11 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-cream/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cream/60">
           <p className="flex items-center space-x-2">
-            <span>© {currentYear} {profile.author.name}. Dibuat dengan</span>
+            <span>© {currentYear} {profile.author?.name || "Abdullah Elardasy"}. Dibuat dengan</span>
             <Heart size={14} className="fill-current" />
           </p>
           <p>
-            {profile.author.instagram}
+            {profile.author?.instagram || "@abdullah_elardasy"}
           </p>
         </div>
       </div>

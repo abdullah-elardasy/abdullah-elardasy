@@ -17,6 +17,7 @@ export const profile = {
     name: "Abdullah Elardasy",
     fullName: "Abdullah Haidir",
     brand: "Elardasy.",
+    nameBrand: "Elardasy.", // For Navbar/Footer compatibility
     roleEyebrow: "PENULIS • SASTRA & REFLEKSI",
     
     // Social Media
@@ -85,6 +86,11 @@ export const profile = {
    * ABOUT / BIOGRAPHY
    * Complete author biography and philosophy
    */
+  bio: {
+    // Short tagline for footer
+    tagline: "Ruang berbagi cerita, esai reflektif, dan catatan perjalanan literasi yang menyentuh keindahan sunyi dalam keseharian."
+  },
+
   about: {
     // Biography paragraphs
     biography: [

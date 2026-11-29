@@ -34,7 +34,7 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <span className="font-serif text-2xl font-semibold text-espresso tracking-tight">
-              {profile.author.nameBrand}
+              {profile.author?.nameBrand || "Elardasy."}
             </span>
           </Link>
 
@@ -58,7 +58,7 @@ export default function Navbar() {
           {/* CTA Button - Olive Sage */}
           <div className="hidden md:block">
             <a
-              href={profile.author.whatsappUrl}
+              href={profile.author?.whatsappUrl || "#"}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-2 bg-olive text-cream rounded-full px-5 py-2.5 text-sm font-medium hover:bg-[#585C47] transition-all"
@@ -97,7 +97,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <a
-                href={profile.author.whatsappUrl}
+                href={profile.author?.whatsappUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center space-x-2 bg-olive text-cream rounded-xl px-4 py-3 text-base font-medium mt-2 hover:bg-[#585C47] transition-all"

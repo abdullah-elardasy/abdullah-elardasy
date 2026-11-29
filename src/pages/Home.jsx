@@ -10,7 +10,7 @@ import profile from '../data/profile'
 export default function Home() {
   const [recentPosts, setRecentPosts] = useState([])
   const [loading, setLoading] = useState(true)
-  const [rotatingWord, setRotatingWord] = useState(profile.hero.rotatingWords[0])
+  const [rotatingWord, setRotatingWord] = useState(profile.hero?.rotatingWords?.[0] || "Rasa.")
 
   useEffect(() => {
     fetchContent()
@@ -18,11 +18,12 @@ export default function Home() {
 
   // Rotate hero word every 1.5 seconds
   useEffect(() => {
+    const words = profile.hero?.rotatingWords || ["Rasa.", "Makna.", "Sunyi."]
     const interval = setInterval(() => {
       setRotatingWord(prev => {
-        const currentIndex = profile.hero.rotatingWords.indexOf(prev)
-        const nextIndex = (currentIndex + 1) % profile.hero.rotatingWords.length
-        return profile.hero.rotatingWords[nextIndex]
+        const currentIndex = words.indexOf(prev)
+        const nextIndex = (currentIndex + 1) % words.length
+        return words[nextIndex]
       })
     }, 1500)
 
@@ -57,13 +58,13 @@ export default function Home() {
               {/* Eyebrow */}
               <div className="inline-block">
                 <span className="text-xs font-medium tracking-[0.2em] uppercase text-olive">
-                  {profile.author.roleEyebrow}
+                  {profile.author?.roleEyebrow || "PENULIS • SASTRA & REFLEKSI"}
                 </span>
               </div>
 
               {/* Headline */}
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.1] tracking-tight">
-                {profile.hero.headlinePrefix}{' '}
+                {profile.hero?.headlinePrefix || "Merangkai Kisah yang Menyelami Kedalaman"}{' '}
                 <span className="text-olive italic inline-block min-w-[160px] transition-all duration-300">
                   {rotatingWord}
                 </span>
@@ -71,7 +72,7 @@ export default function Home() {
 
               {/* Intro Text */}
               <p className="text-lg text-espresso/70 leading-relaxed">
-                {profile.hero.subheadline}
+                {profile.hero?.subheadline || "Ruang berbagi cerita, esai reflektif, dan catatan perjalanan literasi."}
               </p>
 
               {/* CTA Buttons - Olive Sage Primary */}
@@ -95,17 +96,17 @@ export default function Home() {
               {/* Social Links */}
               <div className="flex items-center space-x-4 pt-4">
                 <a
-                  href={profile.author.instagramUrl}
+                  href={profile.author?.instagramUrl || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
                 >
                   <Instagram size={20} />
-                  <span className="text-sm">{profile.author.instagram}</span>
+                  <span className="text-sm">{profile.author?.instagram || "@abdullah_elardasy"}</span>
                 </a>
                 <span className="text-espresso/30">•</span>
                 <a
-                  href={profile.author.whatsappUrl}
+                  href={profile.author?.whatsappUrl || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-2 text-espresso/60 hover:text-espresso transition-colors"
@@ -117,7 +118,7 @@ export default function Home() {
 
               {/* Mini Metrics - Using profile stats */}
               <div className="grid grid-cols-3 gap-4 pt-6">
-                {profile.hero.stats.map((stat, index) => (
+                {(profile.hero?.stats || []).map((stat, index) => (
                   <div key={index} className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
                     <div className="font-serif text-2xl font-semibold text-espresso">{stat.value}</div>
                     <div className="text-xs text-espresso/60 mt-1">{stat.label}</div>
