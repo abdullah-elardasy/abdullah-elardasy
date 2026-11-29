@@ -23,14 +23,15 @@ export function calculateReadingTime(content) {
 }
 
 /**
- * Format a date to a readable string
+ * Format a date to a readable string in Indonesian
  */
 export function formatDate(dateString) {
+  if (!dateString) return ''
   const date = new Date(dateString)
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
+  return date.toLocaleDateString('id-ID', {
+    day: 'numeric',
     month: 'long',
-    day: 'numeric'
+    year: 'numeric'
   })
 }
 

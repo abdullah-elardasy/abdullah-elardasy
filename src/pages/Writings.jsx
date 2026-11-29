@@ -131,7 +131,7 @@ export default function Writings() {
                   <div className="flex items-center justify-between pt-4 border-t border-border">
                     <span className="flex items-center space-x-1 text-xs text-espresso/60">
                       <Calendar size={14} />
-                      <span>{formatDate(post.created_at)}</span>
+                      <span>{formatDate(post.written_date || post.created_at)}</span>
                     </span>
                     <div className="w-8 h-8 rounded-full bg-espresso/5 group-hover:bg-olive/10 flex items-center justify-center transition-colors">
                       <ArrowRight size={16} className="text-espresso group-hover:text-olive transition-colors" />

@@ -16,6 +16,7 @@ export default function PostEditor({ post, onClose }) {
   const [content, setContent] = useState(post?.content || '')
   const [coverUrl, setCoverUrl] = useState(post?.cover_url || '')
   const [status, setStatus] = useState(post?.status || 'draft')
+  const [writtenDate, setWrittenDate] = useState(post?.written_date || '')
   const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
   const fileInputRef = useRef(null)
@@ -108,6 +109,7 @@ export default function PostEditor({ post, onClose }) {
         cover_url: coverUrl || null,
         reading_time: readingTime,
         status,
+        written_date: writtenDate || null,
         updated_at: new Date().toISOString()
       }
 
@@ -243,6 +245,22 @@ export default function PostEditor({ post, onClose }) {
                   <option value="published">Terbit</option>
                 </select>
               </div>
+            </div>
+
+            {/* Written Date */}
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Tanggal Selesai Karya
+              </label>
+              <input
+                type="date"
+                value={writtenDate}
+                onChange={(e) => setWrittenDate(e.target.value)}
+                className="w-full px-4 py-3 rounded-lg border-2 border-mist focus:border-sage focus:outline-none transition-colors"
+              />
+              <p className="text-xs text-slate mt-1">
+                Opsional. Jika kosong, akan menggunakan tanggal upload.
+              </p>
             </div>
 
             {/* Excerpt */}

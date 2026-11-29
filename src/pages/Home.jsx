@@ -3,13 +3,31 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import { Instagram, MessageCircle, BookOpen, PenTool, ArrowRight, Feather, FileText, Heart } from 'lucide-react'
 import AuthorSlider from '../components/AuthorSlider'
+import WorksCoverDeck from '../components/WorksCoverDeck'
 
 export default function Home() {
   const [recentPosts, setRecentPosts] = useState([])
+  const [works, setWorks] = useState([])
   const [loading, setLoading] = useState(true)
+  const [rotatingWord, setRotatingWord] = useState('Rasa.')
+
+  const rotatingWords = ['Rasa.', 'Makna.', 'Sunyi.']
 
   useEffect(() => {
     fetchContent()
+  }, [])
+
+  // Rotate hero word every 1.2 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRotatingWord(prev => {
+        const currentIndex = rotatingWords.indexOf(prev)
+        const nextIndex = (currentIndex + 1) % rotatingWords.length
+        return rotatingWords[nextIndex]
+      })
+    }, 1200)
+
+    return () => clearInterval(interval)
   }, [])
 
   async function fetchContent() {
@@ -21,7 +39,14 @@ export default function Home() {
         .order('created_at', { ascending: false })
         .limit(3)
 
+      const { data: worksData } = await supabase
+        .from('works')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(4)
+
       setRecentPosts(posts || [])
+      setWorks(worksData || [])
     } catch (error) {
       console.error('Error fetching content:', error)
     } finally {
@@ -46,7 +71,10 @@ export default function Home() {
 
               {/* Headline */}
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.1] tracking-tight">
-                Merangkai Kisah yang Menyelami Kedalaman Rasa.
+                Merangkai Kisah yang Menyelami Kedalaman{' '}
+                <span className="text-olive italic inline-block min-w-[160px] transition-all duration-300">
+                  {rotatingWord}
+                </span>
               </h1>
 
               {/* Intro Text */}
@@ -98,7 +126,7 @@ export default function Home() {
               {/* Mini Metrics */}
               <div className="grid grid-cols-3 gap-4 pt-6">
                 <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
-                  <div className="font-serif text-2xl font-semibold text-espresso">12+</div>
+                  <div className="font-serif text-2xl font-semibold text-espresso">30+</div>
                   <div className="text-xs text-espresso/60 mt-1">Cerpen & Esai</div>
                 </div>
                 <div className="text-center p-4 bg-sand/50 rounded-2xl border border-border">
@@ -112,19 +140,10 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column - Author Slider */}
-            <div className="relative">
-              <div className="rounded-[28px] overflow-hidden shadow-lg">
-                <div className="w-full aspect-[3/4]">
-                  <AuthorSlider />
-                </div>
-              </div>
-              
-              {/* Floating Badge */}
-              <div className="absolute -bottom-6 -left-6 lg:-left-8 bg-espresso text-cream rounded-2xl p-5 shadow-xl max-w-xs">
-                <p className="text-sm italic leading-relaxed">
-                  "Menulis dengan Makna, Bercerita dengan Rasa."
-                </p>
+            {/* Right Column - Works Cover Deck */}
+            <div className="relative flex justify-center lg:justify-end">
+              <div className="w-full max-w-sm">
+                <WorksCoverDeck works={works} posts={recentPosts} />
               </div>
             </div>
           </div>

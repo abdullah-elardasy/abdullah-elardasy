@@ -157,7 +157,7 @@ export default function Article() {
         <div className="flex flex-wrap items-center gap-4 text-sm text-espresso/60 mb-8 pb-6 border-b border-border">
           <span className="flex items-center space-x-1.5">
             <Calendar size={16} />
-            <span>{formatDate(post.created_at)}</span>
+            <span>{formatDate(post.written_date || post.created_at)}</span>
           </span>
           <span className="text-espresso/30">•</span>
           <span className="flex items-center space-x-1.5">
@@ -166,8 +166,8 @@ export default function Article() {
           </span>
         </div>
 
-        {/* Excerpt - Only show if meaningfully different from content start */}
-        {shouldDisplayExcerpt(post.excerpt, post.content) && (
+        {/* Excerpt - Only show if exists and meaningfully different from content start */}
+        {post.excerpt && post.excerpt.trim() && shouldDisplayExcerpt(post.excerpt, post.content) && (
           <div className="bg-sand/50 border-l-4 border-olive rounded-r-2xl p-6 mb-10">
             <p className="font-reading text-lg text-espresso/80 leading-relaxed italic">
               {post.excerpt}

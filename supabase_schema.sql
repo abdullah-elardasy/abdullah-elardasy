@@ -19,6 +19,7 @@ CREATE TABLE posts (
     cover_url TEXT,
     reading_time INT4 DEFAULT 1,
     status TEXT DEFAULT 'published' CHECK (status IN ('published', 'draft')),
+    written_date DATE,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
