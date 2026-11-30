@@ -148,9 +148,10 @@ export default function Article() {
       </div>
 
       <div className="min-h-screen bg-cream relative overflow-hidden">
-        <BotanicalLineart variant="corner" position="top-right" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
-        <BotanicalLineart variant="stem" position="bottom-left" background="cream" className="w-20 h-20 sm:w-28 sm:h-28" />
-      <article className="max-w-[680px] mx-auto px-5 py-12 md:py-16">
+        {/* Desktop margin botanical decoration */}
+        <BotanicalLineart variant={6} tone="cream" position="custom" className="absolute top-24 right-8 w-28 opacity-35 hidden lg:block" />
+        
+      <article className="max-w-[680px] mx-auto px-5 py-12 md:py-16 relative z-10">
         {/* Back Link */}
         <Link
           to="/writings"
@@ -196,9 +197,9 @@ export default function Article() {
           </span>
         </div>
 
-        {/* Botanical Divider Below Metadata */}
-        <div className="mb-10">
-          <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-sm h-3 mx-auto" />
+        {/* Botanical Divider Below Metadata - Rotated Horizontal Sprig */}
+        <div className="flex justify-center mb-10">
+          <BotanicalLineart variant={8} tone="cream" position="custom" className="w-14 opacity-45 rotate-90" />
         </div>
 
         {/* Excerpt - Only show if exists and meaningfully different from content start */}
@@ -216,13 +217,13 @@ export default function Article() {
           dangerouslySetInnerHTML={{ __html: formatArticleContent(post.content, post.title) }}
         />
 
-        {/* Botanical Divider After Content */}
-        <div className="mt-12 mb-8">
-          <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-sm h-3 mx-auto" />
+        {/* Botanical Divider After Content - Centered Horizontal Sprig */}
+        <div className="flex justify-center mt-12 mb-8">
+          <BotanicalLineart variant={8} tone="cream" position="custom" className="w-14 opacity-45 rotate-90" />
         </div>
 
         {/* Share Bar */}
-        <div className="border-t border-border pt-8 mb-12">
+        <div className="pt-8 mb-12">
           <p className="text-sm text-espresso/60 mb-4">Bagikan tulisan ini:</p>
           <div className="flex flex-wrap gap-3">
             <button

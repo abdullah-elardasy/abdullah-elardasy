@@ -69,7 +69,7 @@ export default function WorksCoverDeck() {
 
   return (
     <div 
-      className="relative w-[175px] sm:w-[210px] lg:w-[270px] aspect-[3/4] cursor-pointer -ml-8 sm:-ml-10 lg:ml-0"
+      className="relative w-[175px] sm:w-[205px] lg:w-[265px] xl:w-[285px] aspect-[3/4] cursor-pointer -ml-8 sm:-ml-10 lg:ml-0"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}

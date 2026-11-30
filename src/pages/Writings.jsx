@@ -59,8 +59,7 @@ export default function Writings() {
 
   return (
     <div className="min-h-screen bg-cream py-16 relative overflow-hidden">
-      <BotanicalLineart variant="branch" position="top-right" background="cream" className="w-28 h-28 sm:w-36 sm:h-36" />
-      <BotanicalLineart variant="corner" position="bottom-left" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
+      <BotanicalLineart variant={7} tone="cream" position="top-right" className="w-24 sm:w-32" />
       <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
@@ -72,7 +71,6 @@ export default function Writings() {
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-espresso mb-6">
             Ruang Tulisan
           </h1>
-          <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-xs h-4 mx-auto mb-6" />
           <p className="text-lg text-espresso/70 max-w-2xl mx-auto leading-relaxed">
             Cerpen, esai, puisi, dan catatan reflektif yang menyelami keindahan dan kedalaman rasa manusia.
           </p>

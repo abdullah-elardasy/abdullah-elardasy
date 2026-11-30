@@ -51,13 +51,12 @@ export default function Home() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="bg-cream py-12 sm:py-16 lg:py-24 relative overflow-hidden">
-        <BotanicalLineart variant="corner" position="top-right" background="cream" className="w-28 h-28 sm:w-40 sm:h-40" />
-        <BotanicalLineart variant="leaves" position="bottom-left" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
+        <BotanicalLineart variant={1} tone="cream" position="top-right" className="w-24 sm:w-36" />
         
         <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start lg:items-center">
-            {/* Left Column */}
-            <div className="space-y-6 sm:space-y-8 order-1">
+          <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 items-center">
+            {/* Child 1: Text Content (Eyebrow, Headline, Description, CTAs) */}
+            <div className="space-y-6 sm:space-y-8 lg:col-start-1 lg:row-start-1">
               {/* Eyebrow */}
               <div className="inline-block">
                 <span className="text-xs font-medium tracking-[0.2em] uppercase text-olive">
@@ -97,13 +96,13 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column / Mobile Middle - Compact Book Stack */}
-            <div className="relative flex justify-center lg:justify-end order-2 lg:order-2">
+            {/* Child 2: Book Cover Deck */}
+            <div className="mt-9 mb-8 lg:my-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 flex justify-center items-center">
               <WorksCoverDeck />
             </div>
 
-            {/* Mobile Stats Below Cover - Desktop Stats Stay Left */}
-            <div className="order-3 lg:order-1 lg:col-span-1">
+            {/* Child 3: Stats Cards */}
+            <div className="lg:col-start-1 lg:row-start-2 lg:mt-8">
               <div className="grid grid-cols-3 gap-3 sm:gap-4">
                 {(profile.hero?.stats || []).map((stat, index) => (
                   <div key={index} className="text-center p-3 sm:p-4 bg-sand/50 rounded-2xl border border-border">
@@ -119,8 +118,7 @@ export default function Home() {
 
       {/* Olive Sage Band - About Profile */}
       <section className="bg-olive text-cream py-20 mt-16 relative overflow-hidden">
-        <BotanicalLineart variant="branch" position="top-right" background="olive" className="w-28 h-28 sm:w-40 sm:h-40" />
-        <BotanicalLineart variant="corner" position="bottom-left" background="olive" className="w-24 h-24 sm:w-32 sm:h-32" />
+        <BotanicalLineart variant={2} tone="sage" position="top-right" className="w-24 sm:w-36" />
         <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left - Portrait */}
@@ -196,14 +194,12 @@ export default function Home() {
 
       {/* Ruang & Fokus Karya Cards */}
       <section className="bg-cream py-20 relative overflow-hidden">
-        <BotanicalLineart variant="stem" position="top-left" background="cream" className="w-24 h-24 sm:w-32 sm:h-32" />
-        <BotanicalLineart variant="leaves" position="bottom-right" background="cream" className="w-28 h-28 sm:w-36 sm:h-36" />
+        <BotanicalLineart variant={3} tone="cream" position="top-left" className="w-20 sm:w-32" />
         <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-4">
               Ruang Kata & Karya
             </h2>
-            <BotanicalLineart variant="divider" position="top-center" background="cream" className="w-full max-w-xs h-4 mx-auto my-4" />
             <p className="text-espresso/70 max-w-2xl mx-auto">
               Jelajahi berbagai bentuk ekspresi literasi dan kreativitas
             </p>
@@ -275,8 +271,7 @@ export default function Home() {
 
       {/* Olive Sage Featured Writings Band */}
       <section className="bg-olive text-cream py-20 relative overflow-hidden">
-        <BotanicalLineart variant="leaves" position="top-right" background="olive" className="w-28 h-28 sm:w-36 sm:h-36" />
-        <BotanicalLineart variant="stem" position="bottom-left" background="olive" className="w-24 h-24 sm:w-32 sm:h-32" />
+        <BotanicalLineart variant={4} tone="sage" position="bottom-right" className="w-24 sm:w-36" />
         <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Intro */}
@@ -343,9 +338,10 @@ export default function Home() {
       </section>
 
       {/* Olive Closing Banner */}
-      <section className="bg-cream py-20">
-        <div className="max-w-4xl mx-auto px-5 lg:px-8">
-          <div className="bg-olive text-cream rounded-3xl p-10 sm:p-16 text-center shadow-xl">
+      <section className="bg-cream py-20 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-5 lg:px-8 relative z-10">
+          <div className="bg-olive text-cream rounded-3xl p-10 sm:p-16 text-center shadow-xl relative overflow-hidden">
+            <BotanicalLineart variant={6} tone="sage" position="custom" className="absolute top-4 right-4 w-24 sm:w-32" />
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold mb-6">
               Mari Terhubung & Berbagi Cerita
             </h2>
