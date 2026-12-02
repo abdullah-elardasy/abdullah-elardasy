@@ -75,11 +75,11 @@ export default function About() {
             </p>
 
             <p>
-              Tahun <strong>2021</strong> menandai fase baru: Abdullah dipercaya menjadi <strong>mentor kelas menulis FKJS</strong>, membimbing generasi penulis muda pesantren. Di tahun yang sama, ia mulai menjabat sebagai admin akun Instagram <em>Menara Langitan</em> (Media Dakwah Langitan), memadukan narasi dakwah dengan estetika konten yang menarik.
+              Tahun <strong>2021</strong> menandai fase baru: Abdullah dipercaya menjadi <strong>mentor kelas menulis FKJS</strong>, membimbing generasi penulis muda pesantren. Di tahun yang sama, ia mulai ber-<em>khidmah</em> sebagai admin akun Instagram <em>Menara Langitan</em> (Media Dakwah Langitan) sejak <strong>akhir 2021 hingga 2024</strong>, memadukan narasi dakwah dengan estetika konten yang menarik.
             </p>
 
             <p>
-              Setelah lulus sebagai santri Langitan pada <strong>2023</strong>, ia menjalani masa <em>khidmah</em> setahun (2023–2024) di Media Dakwah Langitan, terus mengasah kemampuan komunikasi visualnya. Pada <strong>awal 2024</strong>, ia tampil sebagai narasumber pembicara dalam Festival Literasi yang diselenggarakan oleh FKJS—berbagi pengalaman dan filosofi kepenulisannya kepada komunitas literasi pesantren.
+              Setelah lulus dari jenjang pendidikan formal (Aliyah) di Pondok Pesantren Langitan pada <strong>2023</strong>, Abdullah melanjutkan jenjang <strong>Musyawirin</strong> selama setahun (<strong>2023–2024</strong>)—tingkatan pasca-Aliyah di Langitan yang berfokus khusus pada pendalaman <em>ngaji</em> tanpa sekolah formal—sekaligus melengkapi syarat kepengurusan dalam menuntaskan masa <em>khidmah</em> sebagai admin Instagram <em>Menara Langitan</em> yang telah diemban sejak akhir 2021. Pada <strong>awal 2024</strong>, ia tampil sebagai narasumber pembicara dalam Festival Literasi yang diselenggarakan oleh FKJS—berbagi pengalaman dan filosofi kepenulisannya kepada komunitas literasi pesantren.
             </p>
 
             <p>
@@ -218,7 +218,7 @@ export default function About() {
               </div>
               <div className="flex-1">
                 <p className="text-espresso/80 leading-relaxed">
-                  Menjadi <strong>mentor kelas menulis FKJS</strong> dan admin Instagram <em>Menara Langitan</em> (Media Dakwah Langitan). Menerbitkan <strong><em>Jazirah Al Janain</em></strong> (pertengahan 2021)—buku antologi cerpen solo berisi kumpulan karya spekulatif, filosofis, dan reflektif pilihan.
+                  Menjadi <strong>mentor kelas menulis FKJS</strong>, menerbitkan <strong><em>Jazirah Al Janain</em></strong> (pertengahan 2021)—buku antologi cerpen solo berisi kumpulan karya spekulatif, filosofis, dan reflektif pilihan—serta mulai ber-<em>khidmah</em> sebagai admin Instagram <em>Menara Langitan</em> (Media Dakwah Langitan) sejak akhir 2021 hingga 2024.
                 </p>
               </div>
             </div>
@@ -229,7 +229,7 @@ export default function About() {
               </div>
               <div className="flex-1">
                 <p className="text-espresso/80 leading-relaxed">
-                  Lulus sebagai santri Langitan. Menerbitkan <strong><em>Antologi Cerpen Angkatan Maqoshidana</em></strong> (pertengahan 2023)—buku antologi cerpen bersama angkatan (buku ketiga).
+                  Lulus dari jenjang pendidikan formal (Aliyah) di Pondok Pesantren Langitan dan menerbitkan <strong><em>Antologi Cerpen Angkatan Maqoshidana</em></strong> (pertengahan 2023)—buku antologi cerpen bersama angkatan (buku ketiga).
                 </p>
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function About() {
               </div>
               <div className="flex-1">
                 <p className="text-espresso/80 leading-relaxed">
-                  Menjalani masa <em>khidmah</em> setahun di Media Dakwah Langitan sebagai admin Instagram <em>Menara Langitan</em>.
+                  Melanjutkan jenjang <strong>Musyawirin</strong> selama setahun—tingkatan pasca-Aliyah di Langitan yang berfokus khusus pada pendalaman <em>ngaji</em> tanpa sekolah formal—sekaligus melengkapi syarat kepengurusan dalam menuntaskan masa <em>khidmah</em> sebagai admin Instagram <em>Menara Langitan</em> yang telah diemban sejak akhir 2021.
                 </p>
               </div>
             </div>
