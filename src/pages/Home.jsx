@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import { calculateReadingTime } from '../lib/utils'
 import { Instagram, MessageCircle, BookOpen, PenTool, ArrowRight, Feather, FileText, Heart } from 'lucide-react'
 import AuthorSlider from '../components/AuthorSlider'
 import WorksCoverDeck from '../components/WorksCoverDeck'
@@ -42,12 +43,18 @@ export default function Home() {
         .eq('status', 'published')
         .in('slug', FEATURED_SLUGS)
 
+      // Calculate reading time from full content for each post
+      const postsWithReadingTime = (posts || []).map(post => ({
+        ...post,
+        reading_time: calculateReadingTime(post.content || '', 190)
+      }))
+
       // Sort posts to match the FEATURED_SLUGS order
       const sortedPosts = FEATURED_SLUGS.map(slug => 
-        posts?.find(post => post.slug === slug)
+        postsWithReadingTime.find(post => post.slug === slug)
       ).filter(Boolean) // Remove nulls if any slug doesn't exist
 
-      setRecentPosts(sortedPosts || [])
+      setRecentPosts(sortedPosts)
     } catch (error) {
       console.error('Error fetching content:', error)
     } finally {

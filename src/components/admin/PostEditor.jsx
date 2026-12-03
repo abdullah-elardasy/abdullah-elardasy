@@ -8,12 +8,26 @@ import 'react-quill-new/dist/quill.snow.css'
 
 const categories = ['Cerpen', 'Esai', 'Puisi', 'Catatan', 'Ulasan Buku']
 
+const genres = [
+  'Realistik',
+  'Fantasi',
+  'Romantis',
+  'Horor',
+  'Misteri/Detektif',
+  'Fiksi Ilmiah (Sci-Fi)',
+  'Sejarah',
+  'Inspiratif & Religi',
+  'Komedi/Anekdot'
+]
+
 export default function PostEditor({ post, onClose }) {
   const [title, setTitle] = useState(post?.title || '')
   const [slug, setSlug] = useState(post?.slug || '')
   const [category, setCategory] = useState(post?.category || 'Esai')
+  const [selectedGenres, setSelectedGenres] = useState(post?.genres || [])
   const [excerpt, setExcerpt] = useState(post?.excerpt || '')
   const [content, setContent] = useState(post?.content || '')
+  const [authorNote, setAuthorNote] = useState(post?.author_note || '')
   const [coverUrl, setCoverUrl] = useState(post?.cover_url || '')
   const [status, setStatus] = useState(post?.status || 'draft')
   const [writtenDate, setWrittenDate] = useState(post?.written_date ? post.written_date.slice(0, 10) : '')
@@ -28,6 +42,14 @@ export default function PostEditor({ post, onClose }) {
       setSlug(generateSlug(title))
     }
   }, [title, post])
+
+  function toggleGenre(genre) {
+    setSelectedGenres(prev => 
+      prev.includes(genre) 
+        ? prev.filter(g => g !== genre)
+        : [...prev, genre]
+    )
+  }
 
   async function handleCoverUpload(e) {
     const file = e.target.files?.[0]
@@ -98,14 +120,17 @@ export default function PostEditor({ post, onClose }) {
 
     setSaving(true)
     try {
-      const readingTime = calculateReadingTime(content)
+      // Calculate reading time from FULL content
+      const readingTime = calculateReadingTime(content, 190)
       
       const postData = {
         title: title.trim(),
         slug: slug.trim(),
         category,
+        genres: selectedGenres, // Save as array
         excerpt: excerpt.trim(),
         content: content.trim(),
+        author_note: authorNote.trim() || null,
         cover_url: coverUrl || null,
         reading_time: readingTime,
         status,
@@ -247,6 +272,34 @@ export default function PostEditor({ post, onClose }) {
               </div>
             </div>
 
+            {/* Genre Multi-Select */}
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Genre (Pilih Semua yang Sesuai)
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {genres.map(genre => (
+                  <button
+                    key={genre}
+                    type="button"
+                    onClick={() => toggleGenre(genre)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                      selectedGenres.includes(genre)
+                        ? 'bg-sage text-white'
+                        : 'bg-mist text-charcoal hover:bg-sage/20 border border-sage/20'
+                    }`}
+                  >
+                    {genre}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-slate mt-2">
+                {selectedGenres.length > 0 
+                  ? `Terpilih: ${selectedGenres.join(', ')}`
+                  : 'Belum ada genre yang dipilih'}
+              </p>
+            </div>
+
             {/* Written Date */}
             <div>
               <label className="block text-sm font-medium text-charcoal mb-2">
@@ -275,6 +328,23 @@ export default function PostEditor({ post, onClose }) {
                 className="w-full px-4 py-3 rounded-lg border-2 border-mist focus:border-sage focus:outline-none transition-colors resize-none"
                 placeholder="Ringkasan singkat untuk pratinjau"
               />
+            </div>
+
+            {/* Author's Note */}
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Catatan di Balik Naskah (Opsional)
+              </label>
+              <textarea
+                value={authorNote}
+                onChange={(e) => setAuthorNote(e.target.value)}
+                rows={3}
+                className="w-full px-4 py-3 rounded-lg border-2 border-mist focus:border-sage focus:outline-none transition-colors resize-none"
+                placeholder="Ceritakan proses kreatif atau latar belakang penulisan karya ini..."
+              />
+              <p className="text-xs text-slate mt-1">
+                Catatan ini akan ditampilkan di akhir artikel dengan box khusus.
+              </p>
             </div>
 
             {/* Cover Image */}

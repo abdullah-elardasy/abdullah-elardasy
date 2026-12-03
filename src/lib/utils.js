@@ -17,9 +17,21 @@ export function generateSlug(title) {
  * @returns {number} - Estimated reading time in minutes
  */
 export function calculateReadingTime(content, wordsPerMinute = 190) {
-  const text = content.replace(/<[^>]*>/g, '') // Strip HTML tags
+  if (!content) return 1
+  
+  // Strip HTML tags and clean up the text
+  const text = content
+    .replace(/<[^>]*>/g, ' ')           // Remove HTML tags
+    .replace(/&nbsp;/g, ' ')             // Replace &nbsp; with space
+    .replace(/\s+/g, ' ')                // Normalize whitespace
+    .trim()
+  
+  // Count actual words (split by whitespace and filter empty strings)
   const wordCount = text.split(/\s+/).filter(word => word.length > 0).length
+  
+  // Calculate reading time with minimum 1 minute
   const readingTime = Math.max(1, Math.ceil(wordCount / wordsPerMinute))
+  
   return readingTime
 }
 

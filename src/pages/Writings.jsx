@@ -96,10 +96,10 @@ export default function Writings() {
 
       if (error) throw error
       
-      // Calculate accurate reading time for each post
+      // Calculate accurate reading time for each post from FULL CONTENT
       const postsWithReadingTime = (data || []).map(post => ({
         ...post,
-        reading_time: calculateReadingTime(post.content, 190)
+        reading_time: calculateReadingTime(post.content || '', 190)
       }))
       
       setPosts(postsWithReadingTime)

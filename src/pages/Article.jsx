@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
-import { formatDate, getInitials, getAvatarColor, copyToClipboard, shareToWhatsApp, shareToTwitter, shouldDisplayExcerpt } from '../lib/utils'
+import { formatDate, getInitials, getAvatarColor, copyToClipboard, shareToWhatsApp, shareToTwitter, shouldDisplayExcerpt, calculateReadingTime } from '../lib/utils'
 import { formatArticleContent } from '../utils/formatContent'
 import { Clock, Calendar, ArrowLeft, Share2, MessageCircle, Instagram, Copy, Check, Heart, ChevronUp, PenTool, ArrowRight } from 'lucide-react'
 import Toast from '../components/Toast'
@@ -60,7 +60,14 @@ export default function Article() {
         .single()
 
       if (postError) throw postError
-      setPost(postData)
+      
+      // Calculate reading time from full content
+      const readingTime = calculateReadingTime(postData.content || '', 190)
+      
+      setPost({
+        ...postData,
+        reading_time: readingTime
+      })
       
       // Set initial likes from post data
       setLikes(postData.likes || 0)
@@ -87,7 +94,13 @@ export default function Article() {
         .neq('id', postData.id)
         .limit(2)
       
-      setRelatedPosts(relatedData || [])
+      // Calculate reading time for related posts too
+      const relatedWithReadingTime = (relatedData || []).map(post => ({
+        ...post,
+        reading_time: calculateReadingTime(post.content || '', 190)
+      }))
+      
+      setRelatedPosts(relatedWithReadingTime)
     } catch (error) {
       console.error('Error fetching post:', error)
     } finally {
@@ -291,7 +304,7 @@ export default function Article() {
         </div>
 
         {/* Botanical Divider Below Metadata - Rotated Horizontal Sprig */}
-        <div className="flex justify-center mb-10">
+        <div className="flex justify-center mb-8">
           <BotanicalLineart 
             variant={8} 
             tone={theme === 'dark' ? 'sage' : 'cream'} 
@@ -299,6 +312,12 @@ export default function Article() {
             className="w-14 opacity-45 rotate-90" 
           />
         </div>
+
+        {/* Reading Controls - Inline Horizontal Bar */}
+        <ReadingControls 
+          onFontSizeChange={setFontSize} 
+          onThemeChange={setTheme} 
+        />
 
         {/* Excerpt - Only show if exists and meaningfully different from content start */}
         {post.excerpt && post.excerpt.trim() && shouldDisplayExcerpt(post.excerpt, post.content) && (
@@ -639,17 +658,11 @@ export default function Article() {
         </div>
       </article>
 
-      {/* Reading Controls - Sticky Panel */}
-      <ReadingControls 
-        onFontSizeChange={setFontSize} 
-        onThemeChange={setTheme} 
-      />
-
       {/* Back to Top Button */}
       {showBackToTop && (
         <button
           onClick={scrollToTop}
-          className={`fixed bottom-8 left-8 z-30 w-12 h-12 rounded-full shadow-xl transition-all flex items-center justify-center ${
+          className={`fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full shadow-xl transition-all flex items-center justify-center ${
             theme === 'dark'
               ? 'bg-cream hover:bg-cream/90 text-olive'
               : 'bg-olive hover:bg-olive/90 text-cream'
