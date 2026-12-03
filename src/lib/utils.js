@@ -13,13 +13,14 @@ export function generateSlug(title) {
 /**
  * Calculate reading time based on word count
  * @param {string} content - HTML or plain text content
+ * @param {number} wordsPerMinute - Reading speed (default: 190)
  * @returns {number} - Estimated reading time in minutes
  */
-export function calculateReadingTime(content) {
+export function calculateReadingTime(content, wordsPerMinute = 190) {
   const text = content.replace(/<[^>]*>/g, '') // Strip HTML tags
   const wordCount = text.split(/\s+/).filter(word => word.length > 0).length
-  const readingTime = Math.ceil(wordCount / 200) // 200 words per minute
-  return readingTime || 1
+  const readingTime = Math.max(1, Math.ceil(wordCount / wordsPerMinute))
+  return readingTime
 }
 
 /**

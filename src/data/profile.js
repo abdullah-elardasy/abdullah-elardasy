@@ -43,7 +43,7 @@ export const profile = {
     stats: [
       { value: "3", label: "Buku Terbit" },
       { value: "30+", label: "Cerpen & Esai" },
-      { value: "2017", label: "Mulai Berkarya" }
+      { value: "2016", label: "Mulai Berkarya" }
     ]
   },
 
@@ -55,29 +55,29 @@ export const profile = {
   featuredBooks: [
     {
       id: 1,
-      title: "Sunan Kaliotek",
-      type: "Buku Solo",
-      year: "2023",
-      publisher: "Penerbit Independen",
-      synopsis: "Sebuah eksplorasi mendalam tentang spiritualitas lokal dan kearifan tradisional dalam konteks modernitas.",
+      title: "Lelaki Pengejar Senja",
+      type: "Antologi Cerpen Bersama",
+      year: "2019",
+      publisher: "FKJS Langitan",
+      synopsis: "Kumpulan cerita pendek yang merekam dinamika keseharian, persahabatan, dan perenungan spiritual di balik dinding pesantren.",
       coverFile: "book-1.jpg" // Place this image in public/ folder
     },
     {
       id: 2,
-      title: "Antologi Cerpen Nusantara",
-      type: "Antologi Bersama",
+      title: "Jazirah Al Janain",
+      type: "Buku Antologi Cerpen Solo",
       year: "2021",
-      publisher: "Pustaka Sastra",
-      synopsis: "Kolaborasi dengan penulis-penulis muda Indonesia yang mengangkat kisah-kisah kehidupan sehari-hari.",
+      publisher: "FKJS Langitan",
+      synopsis: "Menghimpun karya-karya spekulatif, filosofis, dan reflektif pilihan dengan sentuhan tasawuf dan imajinasi lintas dimensi.",
       coverFile: "book-2.jpg" // Place this image in public/ folder
     },
     {
       id: 3,
-      title: "Jejak Kata: Kumpulan Esai",
-      type: "Antologi Bersama",
-      year: "2019",
-      publisher: "Rumah Literasi",
-      synopsis: "Kumpulan esai reflektif tentang perjalanan literasi dan penemuan makna dalam kehidupan.",
+      title: "Antologi Cerpen Angkatan Maqoshidana",
+      type: "Antologi Cerpen Bersama",
+      year: "2023",
+      publisher: "FKJS Langitan",
+      synopsis: "Karya buku ketiga yang merangkum mozaik kisah dan kenangan perjalanan santri bersama angkatan.",
       coverFile: "book-3.jpg" // Place this image in public/ folder
     }
   ],

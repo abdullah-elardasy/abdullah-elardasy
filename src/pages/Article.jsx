@@ -3,13 +3,15 @@ import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import { formatDate, getInitials, getAvatarColor, copyToClipboard, shareToWhatsApp, shareToTwitter, shouldDisplayExcerpt } from '../lib/utils'
 import { formatArticleContent } from '../utils/formatContent'
-import { Clock, Calendar, ArrowLeft, Share2, MessageCircle, Instagram, Copy, Check } from 'lucide-react'
+import { Clock, Calendar, ArrowLeft, Share2, MessageCircle, Instagram, Copy, Check, Heart, ChevronUp, PenTool, ArrowRight } from 'lucide-react'
 import Toast from '../components/Toast'
 import BotanicalLineart from '../components/BotanicalLineart'
+import ReadingControls from '../components/ReadingControls'
 
 export default function Article() {
   const { slug } = useParams()
   const [post, setPost] = useState(null)
+  const [relatedPosts, setRelatedPosts] = useState([])
   const [comments, setComments] = useState([])
   const [loading, setLoading] = useState(true)
   const [readerName, setReaderName] = useState('')
@@ -18,6 +20,11 @@ export default function Article() {
   const [toast, setToast] = useState(null)
   const [copied, setCopied] = useState(false)
   const [readingProgress, setReadingProgress] = useState(0)
+  const [likes, setLikes] = useState(0)
+  const [hasLiked, setHasLiked] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
+  const [fontSize, setFontSize] = useState('medium')
+  const [theme, setTheme] = useState('cream')
 
   useEffect(() => {
     fetchPost()
@@ -34,6 +41,9 @@ export default function Article() {
       const progress = scrollableHeight > 0 ? (scrollTop / scrollableHeight) * 100 : 0
       
       setReadingProgress(Math.min(progress, 100))
+      
+      // Show back to top button after scrolling 500px
+      setShowBackToTop(scrollTop > 500)
     }
 
     window.addEventListener('scroll', handleScroll)
@@ -51,6 +61,13 @@ export default function Article() {
 
       if (postError) throw postError
       setPost(postData)
+      
+      // Set initial likes from post data
+      setLikes(postData.likes || 0)
+      
+      // Check if user has liked (using localStorage)
+      const likedPosts = JSON.parse(localStorage.getItem('liked_posts') || '[]')
+      setHasLiked(likedPosts.includes(postData.id))
 
       // Fetch comments
       const { data: commentsData } = await supabase
@@ -60,6 +77,17 @@ export default function Article() {
         .order('created_at', { ascending: false })
 
       setComments(commentsData || [])
+      
+      // Fetch related posts (same category, exclude current)
+      const { data: relatedData } = await supabase
+        .from('posts')
+        .select('*')
+        .eq('status', 'published')
+        .eq('category', postData.category)
+        .neq('id', postData.id)
+        .limit(2)
+      
+      setRelatedPosts(relatedData || [])
     } catch (error) {
       console.error('Error fetching post:', error)
     } finally {
@@ -106,6 +134,54 @@ export default function Article() {
       setCopied(true)
       setToast({ message: 'Tautan berhasil disalin!', type: 'success' })
       setTimeout(() => setCopied(false), 2000)
+    }
+  }
+
+  async function handleLike() {
+    if (hasLiked) return
+    
+    try {
+      const newLikes = likes + 1
+      setLikes(newLikes)
+      setHasLiked(true)
+      
+      // Save to localStorage
+      const likedPosts = JSON.parse(localStorage.getItem('liked_posts') || '[]')
+      likedPosts.push(post.id)
+      localStorage.setItem('liked_posts', JSON.stringify(likedPosts))
+      
+      // Update in database (optional - could be done server-side)
+      await supabase
+        .from('posts')
+        .update({ likes: newLikes })
+        .eq('id', post.id)
+      
+      setToast({ message: 'Terima kasih! 💚', type: 'success' })
+    } catch (error) {
+      console.error('Error liking post:', error)
+    }
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function getFontSizeClass() {
+    switch (fontSize) {
+      case 'small': return 'text-[15px] md:text-[16px]'
+      case 'medium': return 'text-[17px] md:text-[18px]'
+      case 'large': return 'text-[19px] md:text-[20px]'
+      case 'xlarge': return 'text-[21px] md:text-[22px]'
+      default: return 'text-[17px] md:text-[18px]'
+    }
+  }
+
+  function getThemeClass() {
+    switch (theme) {
+      case 'cream': return 'bg-cream'
+      case 'sepia': return 'bg-[#f3e4c8]'
+      case 'dark': return 'bg-[#1c1c16] text-cream'
+      default: return 'bg-cream'
     }
   }
 

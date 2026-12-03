@@ -7,12 +7,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Warm Editorial Palette
-        cream: '#F8F5F0',           // Canvas background
-        sand: '#F1ECE3',            // Card surface
-        olive: '#6E725A',           // Sage band/accent
-        espresso: '#1E1E1A',        // Deep primary
-        border: '#E3DDD3',          // Subtle borders
+        // NEW Botanical-Editorial Palette (Specified)
+        cream: '#fcf0e2',           // Warm Parchment Cream - Main Background
+        sand: '#f4e5d3',            // Card Surface / Secondary Background
+        olive: '#363520',           // Deep Olive - Primary Text / Dark Section
+        'olive-muted': '#686949',   // Muted Olive - Botanical Lineart / Accent
+        espresso: '#363520',        // Deep Olive (same as olive for consistency)
+        border: 'rgba(54, 53, 32, 0.14)', // Subtle borders
         // Legacy colors (keep for compatibility)
         ivory: '#FFFFFF',
         mist: '#F2EFE9',

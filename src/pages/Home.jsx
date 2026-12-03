@@ -12,6 +12,9 @@ export default function Home() {
   const [loading, setLoading] = useState(true)
   const [rotatingWord, setRotatingWord] = useState(profile.hero?.rotatingWords?.[0] || "Rasa.")
 
+  // Define LOCKED featured writings (only these 3 will show in hero)
+  const FEATURED_SLUGS = ['sunan-kaliotek', 'cahaya-dari-bintang-yang-mati', 'bangkitnya-penyair-tua']
+
   useEffect(() => {
     fetchContent()
   }, [])
@@ -32,14 +35,19 @@ export default function Home() {
 
   async function fetchContent() {
     try {
+      // Fetch ONLY the 3 featured posts in specific order
       const { data: posts } = await supabase
         .from('posts')
         .select('*')
         .eq('status', 'published')
-        .order('created_at', { ascending: false })
-        .limit(3)
+        .in('slug', FEATURED_SLUGS)
 
-      setRecentPosts(posts || [])
+      // Sort posts to match the FEATURED_SLUGS order
+      const sortedPosts = FEATURED_SLUGS.map(slug => 
+        posts?.find(post => post.slug === slug)
+      ).filter(Boolean) // Remove nulls if any slug doesn't exist
+
+      setRecentPosts(sortedPosts || [])
     } catch (error) {
       console.error('Error fetching content:', error)
     } finally {
@@ -282,9 +290,10 @@ export default function Home() {
               <p className="text-cream/80 leading-relaxed">
                 Eksplorasi mendalam tentang kehidupan, spiritualitas, dan keindahan dalam kesederhanaan.
               </p>
+              {/* Mobile: Hide the duplicate link, show only bottom CTA */}
               <Link
                 to="/writings"
-                className="inline-flex items-center space-x-2 text-cream hover:text-cream/80 transition-colors font-medium"
+                className="hidden lg:inline-flex items-center space-x-2 text-cream hover:text-cream/80 transition-colors font-medium"
               >
                 <span>Lihat Semua Tulisan</span>
                 <ArrowRight size={18} />
