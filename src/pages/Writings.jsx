@@ -67,9 +67,25 @@ export default function Writings() {
     filtered = [...filtered].sort((a, b) => {
       switch (sortBy) {
         case 'newest':
+          // Sort by written_date DESC, then created_at DESC as fallback
+          const dateA_newest = new Date(a.written_date || a.created_at)
+          const dateB_newest = new Date(b.written_date || b.created_at)
+          if (dateB_newest.getTime() !== dateA_newest.getTime()) {
+            return dateB_newest - dateA_newest
+          }
+          // Fallback to created_at if written_date is the same
           return new Date(b.created_at) - new Date(a.created_at)
+          
         case 'oldest':
+          // Sort by written_date ASC, then created_at ASC as fallback
+          const dateA_oldest = new Date(a.written_date || a.created_at)
+          const dateB_oldest = new Date(b.written_date || b.created_at)
+          if (dateA_oldest.getTime() !== dateB_oldest.getTime()) {
+            return dateA_oldest - dateB_oldest
+          }
+          // Fallback to created_at if written_date is the same
           return new Date(a.created_at) - new Date(b.created_at)
+          
         case 'title-asc':
           return a.title.localeCompare(b.title, 'id')
         case 'title-desc':
