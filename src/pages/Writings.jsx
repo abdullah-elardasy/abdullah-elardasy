@@ -10,6 +10,7 @@ const categories = ['Semua', 'Cerpen', 'Esai', 'Puisi', 'Catatan', 'Ulasan Buku'
 
 const genres = [
   'Semua',
+  'Drama',
   'Realistik',
   'Fantasi',
   'Romantis',

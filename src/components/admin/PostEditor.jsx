@@ -9,6 +9,7 @@ import 'react-quill-new/dist/quill.snow.css'
 const categories = ['Cerpen', 'Esai', 'Puisi', 'Catatan', 'Ulasan Buku']
 
 const genres = [
+  'Drama',
   'Realistik',
   'Fantasi',
   'Romantis',
